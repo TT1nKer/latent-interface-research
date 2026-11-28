@@ -172,9 +172,17 @@ def summarize(groups, pairs):
         hard = row["stages"][2]["hard_ties"]
         if hard["truth_excluded"] and not hard["empty_on_successful_demos"]:
             silent.append(row)
+    newly_wrong = [r for r in silent if not r["stages"][1]["hard_ties"]["truth_excluded"]]
+    paired_rooms = {}
+    for row in newly_wrong:
+        before = row["stages"][1]["hard_ties"]["success_mask"].bit_count()
+        after = row["stages"][2]["hard_ties"]["success_mask"].bit_count()
+        transition = f"{before}_to_{after}"
+        paired_rooms[transition] = paired_rooms.get(transition, 0) + 1
     silent_diagnostic = {
         "rows_with_wrong_nonempty_set": len(silent),
-        "truth_was_still_possible_after_one_demo": sum(not r["stages"][1]["hard_ties"]["truth_excluded"] for r in silent),
+        "truth_was_still_possible_after_one_demo": len(newly_wrong),
+        "correct_heldout_rooms_before_and_after_on_those_rows": dict(sorted(paired_rooms.items())),
         "all_four_on_these_rows": {
             m: sum(r["stages"][2][m]["success_mask"] == 15 for r in silent)
             for m in ("hard_ties", "uniform_valid", "soft")

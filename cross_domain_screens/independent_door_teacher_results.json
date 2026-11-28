@@ -86,6 +86,13 @@
   "posthoc_nonempty_wrong_explanations": {
     "rows_with_wrong_nonempty_set": 12,
     "truth_was_still_possible_after_one_demo": 6,
+    "correct_heldout_rooms_before_and_after_on_those_rows": {
+      "2_to_2": 1,
+      "3_to_0": 1,
+      "3_to_1": 1,
+      "3_to_2": 1,
+      "4_to_2": 2
+    },
     "all_four_on_these_rows": {
       "hard_ties": 0,
       "uniform_valid": 7,
