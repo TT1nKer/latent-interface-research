@@ -1,0 +1,113 @@
+{
+  "source_rooms": 96,
+  "tasks": 768,
+  "both_demonstrations_completed": 768,
+  "all_valid_target_pairs_checked": 1512,
+  "observed_goal_family_correct": 768,
+  "target_strictly_farther_in_at_least_one_valid_demo": 120,
+  "scores": {
+    "1": {
+      "possible": {
+        "all_four": 172,
+        "individual_rooms": 2074,
+        "truth_excluded": 0,
+        "empty_on_successful_demos": 0
+      },
+      "uniform_valid": {
+        "all_four": 329,
+        "individual_rooms": 2300,
+        "truth_excluded": 0,
+        "empty_on_successful_demos": 0
+      },
+      "soft": {
+        "all_four": 324,
+        "individual_rooms": 2310,
+        "truth_excluded": 0,
+        "empty_on_successful_demos": 0
+      },
+      "hard_ties": {
+        "all_four": 284,
+        "individual_rooms": 2249,
+        "truth_excluded": 61,
+        "empty_on_successful_demos": 0
+      },
+      "hard_coordinate": {
+        "all_four": 276,
+        "individual_rooms": 2236,
+        "truth_excluded": 71,
+        "empty_on_successful_demos": 0
+      },
+      "hard_fallback": {
+        "all_four": 284,
+        "individual_rooms": 2249,
+        "truth_excluded": 61,
+        "empty_on_successful_demos": 0
+      }
+    },
+    "2": {
+      "possible": {
+        "all_four": 668,
+        "individual_rooms": 2946,
+        "truth_excluded": 0,
+        "empty_on_successful_demos": 0
+      },
+      "uniform_valid": {
+        "all_four": 696,
+        "individual_rooms": 2970,
+        "truth_excluded": 0,
+        "empty_on_successful_demos": 0
+      },
+      "soft": {
+        "all_four": 698,
+        "individual_rooms": 2967,
+        "truth_excluded": 0,
+        "empty_on_successful_demos": 0
+      },
+      "hard_ties": {
+        "all_four": 595,
+        "individual_rooms": 2537,
+        "truth_excluded": 120,
+        "empty_on_successful_demos": 108
+      },
+      "hard_coordinate": {
+        "all_four": 575,
+        "individual_rooms": 2456,
+        "truth_excluded": 146,
+        "empty_on_successful_demos": 129
+      },
+      "hard_fallback": {
+        "all_four": 686,
+        "individual_rooms": 2949,
+        "truth_excluded": 12,
+        "empty_on_successful_demos": 0
+      }
+    }
+  },
+  "posthoc_nonempty_wrong_explanations": {
+    "rows_with_wrong_nonempty_set": 12,
+    "truth_was_still_possible_after_one_demo": 6,
+    "all_four_on_these_rows": {
+      "hard_ties": 0,
+      "uniform_valid": 7,
+      "soft": 2
+    }
+  },
+  "primary": {
+    "soft_minus_hard_with_fallback": 0.015625,
+    "paired_room_bootstrap95": [
+      0.005208333333333333,
+      0.026041666666666668
+    ],
+    "hard_with_ties_excluded_truth_rate": 0.15625,
+    "passes": false
+  },
+  "protocol_sha256": "b776b484f0e2fd5c49b4644d01dc866f7f9f7cb2b91056d2283a33f19a615375",
+  "detail_sha256": "aefb59a103668735b624bfc796b50d9ab1bbf163c7f5b4a249dd0b0d46be84bc",
+  "native_demonstrator_sha256": "042c9686bc29d4d5ace0f8980527092549215be5b34c6407eb72c4baf6e5b953",
+  "runtime": {
+    "minigrid": "3.0.0",
+    "gymnasium": "1.1.1",
+    "numpy": "2.2.6",
+    "pygame": "2.6.1"
+  }
+}

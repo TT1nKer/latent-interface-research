@@ -1,0 +1,87 @@
+{
+  "templates": 90,
+  "tasks": 180,
+  "methods": {
+    "skip": {
+      "all_four": 164,
+      "branch_successes": [
+        180,
+        180,
+        180,
+        164
+      ],
+      "mean_preparation": 0,
+      "mean_fourth_demo": 0,
+      "mean_total_transfers": 98.85555555555555
+    },
+    "unchanged": {
+      "all_four": 172,
+      "branch_successes": [
+        180,
+        180,
+        180,
+        172
+      ],
+      "mean_preparation": 0,
+      "mean_fourth_demo": 32.67777777777778,
+      "mean_total_transfers": 131.53333333333333
+    },
+    "clear_all": {
+      "all_four": 180,
+      "branch_successes": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "mean_preparation": 12.844444444444445,
+      "mean_fourth_demo": 24.133333333333333,
+      "mean_total_transfers": 135.83333333333334
+    },
+    "clear_tops": {
+      "all_four": 180,
+      "branch_successes": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "mean_preparation": 7.366666666666666,
+      "mean_fourth_demo": 28.455555555555556,
+      "mean_total_transfers": 134.67777777777778
+    },
+    "blind_equal_edits": {
+      "all_four": 179,
+      "branch_successes": [
+        180,
+        180,
+        180,
+        179
+      ],
+      "mean_preparation": 3.411111111111111,
+      "mean_fourth_demo": 30.377777777777776,
+      "mean_total_transfers": 132.64444444444445
+    },
+    "selected_links": {
+      "all_four": 180,
+      "branch_successes": [
+        180,
+        180,
+        180,
+        180
+      ],
+      "mean_preparation": 3.411111111111111,
+      "mean_fourth_demo": 30.683333333333334,
+      "mean_total_transfers": 132.95
+    }
+  },
+  "selected_relative_cost_reduction": 0.021226993865030797,
+  "selected_vs_blind_paired": {
+    "selected_1_blind_0": 1,
+    "selected_1_blind_1": 179
+  },
+  "development_cost_gate": false,
+  "protocol_sha256": "e335538521d0338de3a39fbd4697e0f73f273c007764c63e60ac1d3c07fa016d",
+  "detail_sha256": "e0d52ecd5ff1f6e7ddc686cb83c4ab5e86c28c2f49cdacf6c8900c000c2953d0",
+  "source_manifest_sha256": "5bef4852d2d54c61d9441c8bd59eb5ea9f04000598c8c5dc7bcc552ad307bdfd"
+}

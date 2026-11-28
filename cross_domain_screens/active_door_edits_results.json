@@ -1,0 +1,339 @@
+{
+  "environment": "BabyAI-OpenDoorDebug-v0",
+  "runtime": {
+    "minigrid": "3.0.0",
+    "gymnasium": "1.1.1",
+    "numpy": "2.2.6",
+    "pygame": "2.6.1"
+  },
+  "protocol_sha256": "e335538521d0338de3a39fbd4697e0f73f273c007764c63e60ac1d3c07fa016d",
+  "source_sha256": {
+    "analyze_active_door_edits.py": "4471944cfd7bc3f4db26c97decb6f7f16647d15b8ced3214d4916fd9618eb197",
+    "native_door_queries.py": "2ec30ec1a763f93e489c60be6f8c0b1e2ed79f8eaad999664d3a247d665eb3db"
+  },
+  "detail_sha256": "8ee4f95a43c1f31885cb170b385c691b9003f96bf0bf2af2ca3beb702a3a7d8b",
+  "source_rooms": 96,
+  "tasks": 768,
+  "test_rooms_per_task": 4,
+  "native_unique_executions": 9164,
+  "mean_first_demo_actions": 6.78515625,
+  "scores": {
+    "near": {
+      "no_query": {
+        "all_four": 176,
+        "individual_rooms": 2076,
+        "single_remaining_meaning": 0,
+        "all_four_by_goal_family": {
+          "color": 41,
+          "location": 135
+        },
+        "mean_setup_turns": 0,
+        "mean_second_demo_actions": 0,
+        "mean_extra_cost": 0,
+        "chosen_setups": {
+          "no_query": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 176
+        }
+      },
+      "original": {
+        "all_four": 176,
+        "individual_rooms": 2076,
+        "single_remaining_meaning": 0,
+        "all_four_by_goal_family": {
+          "color": 41,
+          "location": 135
+        },
+        "mean_setup_turns": 0,
+        "mean_second_demo_actions": 6.78515625,
+        "mean_extra_cost": 6.78515625,
+        "chosen_setups": {
+          "original": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 307
+        }
+      },
+      "left": {
+        "all_four": 431,
+        "individual_rooms": 2515,
+        "single_remaining_meaning": 283,
+        "all_four_by_goal_family": {
+          "color": 130,
+          "location": 301
+        },
+        "mean_setup_turns": 1,
+        "mean_second_demo_actions": 6.77734375,
+        "mean_extra_cost": 7.77734375,
+        "chosen_setups": {
+          "left": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 557
+        }
+      },
+      "right": {
+        "all_four": 425,
+        "individual_rooms": 2537,
+        "single_remaining_meaning": 279,
+        "all_four_by_goal_family": {
+          "color": 145,
+          "location": 280
+        },
+        "mean_setup_turns": 1,
+        "mean_second_demo_actions": 6.856770833333333,
+        "mean_extra_cost": 7.856770833333333,
+        "chosen_setups": {
+          "right": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 559
+        }
+      },
+      "back": {
+        "all_four": 670,
+        "individual_rooms": 2942,
+        "single_remaining_meaning": 567,
+        "all_four_by_goal_family": {
+          "color": 384,
+          "location": 286
+        },
+        "mean_setup_turns": 2,
+        "mean_second_demo_actions": 6.848958333333333,
+        "mean_extra_cost": 8.848958333333334,
+        "chosen_setups": {
+          "back": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 681
+        }
+      },
+      "predicted_nearest": {
+        "all_four": 502,
+        "individual_rooms": 2623,
+        "single_remaining_meaning": 405,
+        "all_four_by_goal_family": {
+          "color": 167,
+          "location": 335
+        },
+        "mean_setup_turns": 1.1145833333333333,
+        "mean_second_demo_actions": 6.91015625,
+        "mean_extra_cost": 8.024739583333334,
+        "chosen_setups": {
+          "back": 184,
+          "left": 414,
+          "original": 96,
+          "right": 74
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 674
+        }
+      },
+      "set_valued": {
+        "all_four": 626,
+        "individual_rooms": 2856,
+        "single_remaining_meaning": 528,
+        "all_four_by_goal_family": {
+          "color": 318,
+          "location": 308
+        },
+        "mean_setup_turns": 1.6393229166666667,
+        "mean_second_demo_actions": 6.923177083333333,
+        "mean_extra_cost": 8.5625,
+        "chosen_setups": {
+          "back": 491,
+          "left": 232,
+          "right": 45
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 667
+        }
+      }
+    },
+    "far": {
+      "no_query": {
+        "all_four": 176,
+        "individual_rooms": 2076,
+        "single_remaining_meaning": 0,
+        "all_four_by_goal_family": {
+          "color": 41,
+          "location": 135
+        },
+        "mean_setup_turns": 0,
+        "mean_second_demo_actions": 0,
+        "mean_extra_cost": 0,
+        "chosen_setups": {
+          "no_query": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 0,
+          "empty": 0,
+          "all_four": 176
+        }
+      },
+      "original": {
+        "all_four": 269,
+        "individual_rooms": 2217,
+        "single_remaining_meaning": 142,
+        "all_four_by_goal_family": {
+          "color": 41,
+          "location": 228
+        },
+        "mean_setup_turns": 0,
+        "mean_second_demo_actions": 7.63671875,
+        "mean_extra_cost": 7.63671875,
+        "chosen_setups": {
+          "original": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 210,
+          "empty": 210,
+          "all_four": 230
+        }
+      },
+      "left": {
+        "all_four": 412,
+        "individual_rooms": 2479,
+        "single_remaining_meaning": 254,
+        "all_four_by_goal_family": {
+          "color": 130,
+          "location": 282
+        },
+        "mean_setup_turns": 1,
+        "mean_second_demo_actions": 7.602864583333333,
+        "mean_extra_cost": 8.602864583333334,
+        "chosen_setups": {
+          "left": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 207,
+          "empty": 157,
+          "all_four": 399
+        }
+      },
+      "right": {
+        "all_four": 411,
+        "individual_rooms": 2533,
+        "single_remaining_meaning": 251,
+        "all_four_by_goal_family": {
+          "color": 145,
+          "location": 266
+        },
+        "mean_setup_turns": 1,
+        "mean_second_demo_actions": 7.674479166666667,
+        "mean_extra_cost": 8.674479166666666,
+        "chosen_setups": {
+          "right": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 201,
+          "empty": 161,
+          "all_four": 415
+        }
+      },
+      "back": {
+        "all_four": 693,
+        "individual_rooms": 2974,
+        "single_remaining_meaning": 613,
+        "all_four_by_goal_family": {
+          "color": 384,
+          "location": 309
+        },
+        "mean_setup_turns": 2,
+        "mean_second_demo_actions": 7.640625,
+        "mean_extra_cost": 9.640625,
+        "chosen_setups": {
+          "back": 768
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 198,
+          "empty": 176,
+          "all_four": 536
+        }
+      },
+      "predicted_nearest": {
+        "all_four": 452,
+        "individual_rooms": 2559,
+        "single_remaining_meaning": 313,
+        "all_four_by_goal_family": {
+          "color": 167,
+          "location": 285
+        },
+        "mean_setup_turns": 1.1145833333333333,
+        "mean_second_demo_actions": 7.752604166666667,
+        "mean_extra_cost": 8.8671875,
+        "chosen_setups": {
+          "back": 184,
+          "left": 414,
+          "original": 96,
+          "right": 74
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 210,
+          "empty": 148,
+          "all_four": 486
+        }
+      },
+      "set_valued": {
+        "all_four": 642,
+        "individual_rooms": 2883,
+        "single_remaining_meaning": 570,
+        "all_four_by_goal_family": {
+          "color": 318,
+          "location": 324
+        },
+        "mean_setup_turns": 1.6393229166666667,
+        "mean_second_demo_actions": 7.669270833333333,
+        "mean_extra_cost": 9.30859375,
+        "chosen_setups": {
+          "back": 491,
+          "left": 232,
+          "right": 45
+        },
+        "assumed_nearest": {
+          "truth_eliminated": 194,
+          "empty": 163,
+          "all_four": 520
+        }
+      }
+    }
+  },
+  "primary": {
+    "near": {
+      "best_fixed": "back",
+      "gain": -0.057291666666666664,
+      "room_bootstrap95": [
+        -0.078125,
+        -0.040364583333333336
+      ],
+      "mean_extra_cost_difference": -0.2864583333333339,
+      "passes": false
+    },
+    "far": {
+      "best_fixed": "back",
+      "gain": -0.06640625,
+      "room_bootstrap95": [
+        -0.09114583333333333,
+        -0.045572916666666664
+      ],
+      "mean_extra_cost_difference": -0.33203125,
+      "passes": false
+    }
+  },
+  "keep_training_branch": false
+}

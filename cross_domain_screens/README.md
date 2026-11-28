@@ -1,5 +1,61 @@
 # Transfer and expert selection across three domains
 
+## Can the learner choose a better second demonstration?
+
+We tested the cost of choosing what to change in a teaching scene and the effect on complete tasks in other scenes. Previous work already selects teaching environments to discriminate reward functions, queries candidate spatial arrangements, and uses human feedback to distinguish manipulation reference frames. Our experiments compare adaptive choices with simple fixed changes, charge the movements involved, and vary which valid answer the demonstrator gives. [Environment design for IRL](https://arxiv.org/abs/2210.14972v3) · [Active transferable reward inference](https://arxiv.org/abs/2611.03296v1) · [GEM](https://proceedings.mlr.press/v162/netanyahu22a.html) · [LIRA](https://proceedings.mlr.press/v155/franzese21a.html)
+
+**Blocks World.** Using only three unmarked pairs of initial and final pictures and the fourth starting scene, the selector dismantles connections that were already present in every demonstration and thus might be incidental. The table counts complete hidden goals solved in all four physical branches of the previous development panel. Total teaching cost includes the first three demonstrations, physical preparation and the fourth expert path. The blind control receives the same number of actual edits as the selector and chooses the blocks by a fixed hash. [Registered design](active_demo_edits_20261128.json) · [Results](active_block_edits_results.json) · [Implementation](analyze_active_block_edits.py)
+
+| Fourth demonstration | Goals solved / 180 | Mean preparation transfers | Mean total transfers |
+| --- | ---: | ---: | ---: |
+| Skip | 164 | 0 | 98.86 |
+| Ordinary start | 172 | 0 | 131.53 |
+| Clear the table of stacks | 180 | 12.84 | 135.83 |
+| Remove the top of every stack | 180 | 7.37 | 134.68 |
+| Blind edits with matched count | 179 | 3.41 | 132.64 |
+| Remove unresolved connections | 180 | 3.41 | 132.95 |
+
+The selector cut preparation by 73% relative to unstacking everything. The teacher then had more to do during the demonstration. Total savings were 2.12%, below the registered 5% threshold. A simpler fixed rule also completed all 180.
+
+**BabyAI transfer.** We hid an instruction to open a door of a given color or in a given direction relative to the initial heading. The learner knew the full scene layout and these eight possible meanings. Each of 96 source rooms supplied four color and four location goals. For each goal the first demonstration opened the nearest acceptable door. After the learner chose a new teaching orientation, a second expert opened either the nearest or farthest acceptable door, taking a shortest route to that door. A task counted only if the learner opened a correct door on its first try in all four new test rooms. These are balanced custom transfer tasks using Farama's native room generator, actions and strict terminal verifier. The held-out rooms had no role in choosing the teaching orientation. [Farama environment](https://minigrid.farama.org/environments/babyai/OpenDoor/) · [Native executor and query rules](native_door_queries.py) · [Scores and uncertainty](active_door_edits_results.json)
+
+| Teaching setup | Nearest expert / 768 | Farthest expert / 768 |
+| --- | ---: | ---: |
+| No second demonstration | 176 | 176 |
+| Same starting pose | 176 | 269 |
+| Fixed left quarter-turn | 431 | 412 |
+| Fixed right quarter-turn | 425 | 411 |
+| Fixed half-turn | **670** | **693** |
+| Choose using an assumed nearest expert | 502 | 452 |
+| Choose using all valid expert responses | 626 | 642 |
+
+Against the best fixed setup, the selector using all valid responses lost 5.73 percentage points with the nearest expert (paired room-bootstrap 95% interval −7.81 to −4.04) and 6.64 points with the farthest expert (−9.11 to −4.56). It saved 0.29 and 0.33 primitive actions per query respectively. Both methods used the same goal decoder. The registered decision closes this adaptive teaching selector in this setting. [Analysis](analyze_active_door_edits.py)
+
+**Why a half-turn works.** Each room has four uniquely colored doors. Reversing the initial heading preserves every color and exchanges each egocentric half-plane with its disjoint opposite. A color instruction therefore requires opening the same physical door twice. A location instruction requires opening different doors. This determines the goal family for any successful demonstrator. Two specific directions, such as front and left, can still fit the same pair of demonstrations.
+
+**Independent demonstrator.** We repeated the fixed half-turn with Farama's unmodified BabyAIBot on 96 fresh source rooms, eight goals per room and a separate pool of test rooms. It successfully gave both demonstrations for all 768 goals. The family rule held in 768/768 observed pairs and across all 1,512 permissible goal-and-answer pairs in these rooms. In 120/768 tasks the bot selected a valid door farther away than another valid choice in at least one demonstration. A decoder assuming a globally nearest target consequently ruled out the true instruction in 15.63% of tasks, even when it allowed all shortest ties. [Follow-up registration](independent_door_teacher_20261128.json) · [Independent-teacher results](independent_door_teacher_results.json) · [Evaluation](analyze_independent_door_teacher.py)
+
+| How the learner interprets the bot's choice | One demo, all four / 768 | Two demos, all four / 768 |
+| --- | ---: | ---: |
+| Keep all compatible meanings equally weighted | 172 | 668 |
+| All valid doors equally likely for each meaning | 329 | 696 |
+| Halve target-choice weight per extra action | 324 | 698 |
+| Enforce nearest valid target, including ties | 284 | 595 |
+| Enforce nearest, fall back to compatibility on empty evidence | 284 | 686 |
+
+The fixed soft rule gained 1.56 points over the nearest rule with fallback (paired room-bootstrap 95% interval +0.52 to +2.60). This missed the registered five-point threshold for expanding the experiment. Equal likelihood over the valid doors came within two complete successes of the soft rule. These experiments used symbolic observations, exact action dynamics and simulated experts.
+
+An exploratory inspection isolated a less visible error. Of the 120 tasks where the hard nearest rule discarded the truth, 108 produced an empty set of explanations. In the other 12 a wrong explanation still fit. In six of those 12 the first demonstration had left the correct goal possible and the second successful demonstration removed it. Hard inference completed none of the 12 on all four test rooms. Equal likelihood over valid doors completed seven, and the soft distance rule completed two. This subgroup was identified after scoring and measures a failure mode in this simulator. [Diagnostic counts](independent_door_teacher_results.json)
+
+To reproduce the Blocks result, use the IPC inputs and Pillow as in the next section. Run the two door studies with Python 3.11, `minigrid==3.0.0`, `gymnasium==1.1.1`, `numpy==2.2.6` and `pygame==2.6.1`. Give each run fresh output paths.
+
+```sh
+python analyze_active_block_edits.py /tmp/blocks-repair --detail /tmp/block-edits.jsonl --out /tmp/block-edits.json
+python -m unittest test_active_door_teaching
+python analyze_active_door_edits.py --detail /tmp/door-edits.jsonl --out /tmp/door-edits.json
+python analyze_independent_door_teacher.py --detail /tmp/door-bot.jsonl --out /tmp/door-bot.json
+```
+
 ## Which disturbed block needs to go back?
 
 We executed four-operator Blocks World plans and checked the complete goal at the end of each rollout. The controller saw unmarked demonstrations and the current scene as clean RGB diagrams. A fixed color-and-geometry decoder interpreted the images. The controller knew the action rules. The evaluator kept the goal and disturbance labels private. The study used deterministic symbolic control and did not train a vision policy. Both one-shot execution from demonstrations and recovery from tower perturbations have published precedents. [Registered design](blocks_repair_execution_20261128.json) · [IPC domain](https://github.com/potassco/pddl-instances/tree/cf19edf7c53d1540ddbb396c642595e0926ee552/ipc-2000/domains/blocks-strips-typed) · [One-Shot Imitation Learning](https://arxiv.org/abs/1703.07326) · [Neural Task Programming](https://arxiv.org/abs/1710.01813)
