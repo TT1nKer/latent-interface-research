@@ -1,0 +1,61 @@
+{
+  "protocol_sha256": "4d0ecbc095905b4f43e2f9fdc0f7fd98690df93512003fc8997cabe78a597d40",
+  "source_zip_sha256": "ef310b904b7c77eb268980ab7be0209c1d726937ee47d5922e6ba951327da656",
+  "source_bytes": 33381,
+  "totals": {
+    "recordings": 20,
+    "annotated_frames": 326,
+    "ever_checklist_complete": 18,
+    "ever_currently_complete": 18,
+    "finally_currently_complete": 18,
+    "false_whole_declaration": 0,
+    "false_whole_annotation_rows": 0,
+    "first_declaration_too_early": 0,
+    "once_correct_part_now_missing": 9,
+    "ordered_first_history_has_two_current_states": 8,
+    "missing_part_correct_again": 8
+  },
+  "official_splits": {
+    "train": {
+      "recordings": 11,
+      "annotated_frames": 183,
+      "ever_checklist_complete": 9,
+      "ever_currently_complete": 9,
+      "finally_currently_complete": 9,
+      "false_whole_declaration": 0,
+      "false_whole_annotation_rows": 0,
+      "first_declaration_too_early": 0,
+      "once_correct_part_now_missing": 5,
+      "ordered_first_history_has_two_current_states": 4,
+      "missing_part_correct_again": 4
+    },
+    "val": {
+      "recordings": 2,
+      "annotated_frames": 32,
+      "ever_checklist_complete": 2,
+      "ever_currently_complete": 2,
+      "finally_currently_complete": 2,
+      "false_whole_declaration": 0,
+      "false_whole_annotation_rows": 0,
+      "first_declaration_too_early": 0,
+      "once_correct_part_now_missing": 1,
+      "ordered_first_history_has_two_current_states": 1,
+      "missing_part_correct_again": 1
+    },
+    "test": {
+      "recordings": 7,
+      "annotated_frames": 111,
+      "ever_checklist_complete": 7,
+      "ever_currently_complete": 7,
+      "finally_currently_complete": 7,
+      "false_whole_declaration": 0,
+      "false_whole_annotation_rows": 0,
+      "first_declaration_too_early": 0,
+      "once_correct_part_now_missing": 3,
+      "ordered_first_history_has_two_current_states": 3,
+      "missing_part_correct_again": 3
+    }
+  },
+  "splits_with_false_whole": 0,
+  "promote_whole_goal_screen": false
+}

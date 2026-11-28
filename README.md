@@ -9,6 +9,8 @@ model, code, and data licences.
 
 ## Transferring a marked action between demonstrations
 
+On 1,492 new queries, order-first matching again led on HoloAssist and part-first matching led on Assembly101. A rule that selected the matcher using self-scored exercises lost 11.04 percentage points to the stronger simple comparator in each dataset, averaged equally. Separate MECCANO state records show an ordered checklist can hide remaining repair work, even though it issued no false declarations of whole-motorcycle completion at the observed times. [November 28 experiments and code](cross_domain_screens/README.md)
+
 When a person picks up several screws, which pickup corresponds to a marked one in another person's demonstration? On 146 human-annotated queries from new Assembly101 toys and participants, the identities of nearby parts located the marked occurrence in 65.07%, compared with 38.01% for full sequence alignment. On 710 queries from a separate HoloAssist study the ordering reversed, with 67.68% and 80.85% respectively. Strictly reordered pairs remain scarce in both independent tests. [Cohorts, code, prior work and limitations](cross_domain_screens/README.md)
 
 ## Learning which operation to call, 2026-11-20

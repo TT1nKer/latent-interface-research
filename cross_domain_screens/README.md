@@ -1,5 +1,22 @@
 # Transfer and expert selection across three domains
 
+## Can a pair of demonstrations tell us which alignment method to trust?
+
+We hid the verbs attached to one object at a time. A verb–object pair originally unique in both demonstrations gives an exercise with a known answer. The exercise asks which occurrence to select after every verb for that object has been hidden. For the real repeated action, only exercises on other objects vote on the matching policy. The predictor receives the two full human transcripts and scores every repeated action before the evaluator looks up the marked occurrence. [Registered design](occurrence_reliability_20261128.json) · [Predictor](occurrence_reliability_matchers.py)
+
+| Fresh physical recordings with eligible marks | Directed queries | Groups | Self-test selector | Parts first, order breaks ties | Order first, parts break ties |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Assembly101, 47 recording pairs | 434 | 38 toys | 38.88% | 54.26% | 34.91% |
+| HoloAssist, 245 recording pairs | 1,058 | 15 activities | 73.58% | 62.98% | 80.28% |
+
+Each toy or activity receives equal weight. The original ranking reversal recurred on unseen recordings. Against the best of six comparators chosen separately in each corpus, the registered selector lost **11.04 percentage points** averaged across corpora. The paired group bootstrap interval was **−15.89 to −6.64** points. On Assembly101 every query had at least one other object for the exercise, yet 356 of 434 queries selected the order-first policy alone. We closed this selector. A recording could share its toy, task type or performer with prior work. Both transcripts include future events. [Aggregate results and group scores](occurrence_reliability_results.json) · [Scoring code](analyze_occurrence_reliability.py)
+
+## Does a checklist remember which parts need repair?
+
+The MECCANO state release provides 17 component labels. We compared the set of components ever correctly installed with the set currently correctly installed. At 326 annotated time points across all 20 recordings, the checklist issued **zero false declarations of whole-motorcycle completion**. Eighteen recordings reached full completion. Nine recordings contained a once-correct component that was later absent or incorrectly installed. The registered threshold for using these videos to study false whole-completion declarations was five recordings. [Registered test](meccano_completion_history_20261128.json) · [Split counts](meccano_completion_history_results.json) · [Authors’ state definitions and task](https://arxiv.org/abs/2510.12385v1)
+
+A subsequent exploratory check followed each trajectory up to its first annotated full completion. In **five of the 18 completed recordings**, nine component–history combinations had two moments with the same ordered history of first installations. At one moment the queried part needed a new correct installation. At the other it was already correct and stayed correct through completion. In the first qualifying test recording, the right tail wing was missing at frame 9,679, reinstalled at 10,963, and remained correct through frame 16,902. These examples establish a distinction in remaining repair work. Measuring how a system perceives it and whether acting on it improves success requires independent observations and execution outcomes. [Explorer and definition](analyze_meccano_repair_witness.py) · [Witness counts](meccano_repair_witness_results.json) · [Authors’ annotations](https://github.com/TimSchoonbeek/PSR-annotations/tree/b75a230f61f7cd2575fcf6f171bbb320b73c41be)
+
 ## Which use of the same action corresponds across people?
 
 Two people assembled the same toy. Both picked up a screw several times. The screw pickup during the annotated step “attach body” was the **seventh of eight** pickups for one person and the **fifth of eleven** for the other. This is the first eligible pair and role in the sorted analysis, selected independently of each method's result. The fine action name alone does not distinguish these occurrences. [Source dataset](https://openaccess.thecvf.com/content/CVPR2022/html/Sener_Assembly101_A_Large-Scale_Multi-View_Video_Dataset_for_Understanding_Procedural_Activities_CVPR_2022_paper.html)
@@ -43,6 +60,15 @@ With access to the answers, choosing a whole model per item would solve 2,303 gr
 We analyzed 840 released solver trials for 30 linear programs, each written in four equivalent permutations and run with seven solver configurations. For each problem we compared two retrospective choices: its best single configuration across all four presentations and the best configuration separately for each presentation. Both choices achieved 100% verified solves. Mean charged CPU time fell from 0.180599 to 0.180339 seconds. For 29 of the 30 problems, at least one fastest configuration was shared across all four presentations. These are averages over a quick, single-machine panel with about 15.6 ms timing granularity in individual observations. On this evidence we closed the quick-panel selector. Hard mixed-integer or SAT instances could behave differently. [Counts and estimands](lp_results.json) · [Reanalysis](analyze_lp_permutations.py) · [Source measurements](https://github.com/h-a-forster/lpbench/blob/cbd8a53ec250602eff4b53f4e583a4ad24856252/docs/results/quick/units.csv)
 
 ## Recompute from author data
+
+For the masked-action test, put the previous Assembly101 discovery and confirmation download directories under one input directory as `assembly101_ambiguity` and `assembly101_train_confirm`. They provide the old exclusion lists, the official coarse train split, and the full official fine train CSV. Put the [HoloAssist event release](https://hl2data.z5.web.core.windows.net/holoassist-data-release/data-annotation-trainval-v1_1.json) at `holoassist_events/trainval.json` there. The first command below fetches just the new coarse text annotations. For the checklist test, use `MECCANO_PSR_Annotations.zip` from the authors' pinned release linked above.
+
+```sh
+python occurrence_reliability_inputs.py /path/to/inputs
+python analyze_occurrence_reliability.py /path/to/inputs --out /tmp/reliability.json --detail /tmp/reliability-markers.jsonl
+python analyze_meccano_completion_history.py /path/to/MECCANO_PSR_Annotations.zip --out /tmp/completion.json
+python analyze_meccano_repair_witness.py /path/to/MECCANO_PSR_Annotations.zip --out /tmp/repairs.json
+```
 
 The BiVLC fetcher needs Python with requests and PyArrow. Analysis also uses NumPy. The fetcher reads only the metadata portions of the two image-data shards and the authors' four prediction tables. The LP check uses the Python standard library and verifies the pinned table's SHA-256 before scoring.
 

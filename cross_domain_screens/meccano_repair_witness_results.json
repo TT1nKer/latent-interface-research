@@ -1,0 +1,37 @@
+{
+  "status": "Post-hoc descriptive suffix check, limited to observations up to the first genuinely complete state. Each witness is two times in the same recording with identical ordered first-install history. In one, a previously correct queried component is missing and is later restored. In the other, it is already correct and stays correct through completion. The next mandatory action and the success of a controller are unobserved.",
+  "source_zip_sha256": "ef310b904b7c77eb268980ab7be0209c1d726937ee47d5922e6ba951327da656",
+  "totals": {
+    "recordings": 20,
+    "ever_fully_correct": 18,
+    "with_witness": 5,
+    "component_histories": 9
+  },
+  "splits": {
+    "test": {
+      "recordings": 7,
+      "ever_fully_correct": 7,
+      "with_witness": 2,
+      "component_histories": 2
+    },
+    "train": {
+      "recordings": 11,
+      "ever_fully_correct": 9,
+      "with_witness": 2,
+      "component_histories": 6
+    },
+    "val": {
+      "recordings": 2,
+      "ever_fully_correct": 2,
+      "with_witness": 1,
+      "component_histories": 1
+    }
+  },
+  "first_witness_by_release_member_history_and_part": {
+    "split": "test",
+    "component": 7,
+    "missing_at": 9679,
+    "stable_at": 10963,
+    "complete_at": 16902
+  }
+}
