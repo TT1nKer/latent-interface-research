@@ -1,0 +1,25 @@
+{
+  "source_sha256": "5a4e44b8df1e3fcb7ccda28ed8fa7303cd2bd1cc636d7471e90ec6ea818446be",
+  "metadata_sha256": "63713c60753cdc366a74724d8e85b1512d0c6d2e8dbb19bdf91fadb8a2ba223c",
+  "protocol_sha256": "b079caf9539eb5c272114371f576b1cfa0e32864d79d73bac3e695407ba9f300",
+  "episodes": 19,
+  "totals": {
+    "actions": 4209,
+    "reward_mismatches": 0,
+    "observations": 4228,
+    "ever_historical": 19,
+    "ever_joint": 19,
+    "first_historical_early": 0,
+    "final_historical": 19,
+    "final_joint": 19,
+    "any_false_whole": 0,
+    "false_whole_observations": 0,
+    "sustained_false_whole": 0,
+    "previously_correct_part_missing": 0,
+    "sustained_previously_correct_part_missing": 0
+  },
+  "sustained_false_components": {},
+  "native_step_rewards_verified": true,
+  "meets_external_screen": false,
+  "scope": "Observed goal-coordinate thresholds in the complete-v2 release. No counterfactual robot actions were run."
+}

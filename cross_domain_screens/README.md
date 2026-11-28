@@ -1,5 +1,39 @@
 # Transfer and expert selection across three domains
 
+## Which disturbed block needs to go back?
+
+We executed four-operator Blocks World plans and checked the complete goal at the end of each rollout. The controller saw unmarked demonstrations and the current scene as clean RGB diagrams. A fixed color-and-geometry decoder interpreted the images. The controller knew the action rules. The evaluator kept the goal and disturbance labels private. The study used deterministic symbolic control and did not train a vision policy. Both one-shot execution from demonstrations and recovery from tower perturbations have published precedents. [Registered design](blocks_repair_execution_20261128.json) · [IPC domain](https://github.com/potassco/pddl-instances/tree/cf19edf7c53d1540ddbb396c642595e0926ee552/ipc-2000/domains/blocks-strips-typed) · [One-Shot Imitation Learning](https://arxiv.org/abs/1703.07326) · [Neural Task Programming](https://arxiv.org/abs/1710.01813)
+
+**All 102 original competition tasks have a single target tower.** We branched a legal execution just after an installed connection was available to undo. With the generous deadline, continuing the old plan solved 102/102 unchanged branches and 0/102 damaged branches. Restoring the checkpoint before continuing solved 102/102 in both branches. Replanning toward the final demonstration picture achieved the same score. The disturbance cost one additional block transfer on average with either successful method. [Native and paired results](blocks_repair_execution_results.json)
+
+We then constructed 180 partial goals from 90 source templates. Two connections had been installed at a shared checkpoint. Only one had to be restored for a given hidden goal. A third, pending connection was always required. We counted a goal as solved only if the policy succeeded when nothing moved, when either installed connection was undone alone, and when both were undone. The table gives counts out of 180 for two common deadlines. Each transfer is a pickup and placement, executed as two primitive PDDL commands.
+
+| Demonstration and repair rule | Two transfers | Four transfers |
+| --- | ---: | ---: |
+| Restore the checkpoint and resume | 0 | 180 |
+| Plan to one demonstration endpoint | 112 | 180 |
+| Plan to relations common to four endpoints | 149 | 180 |
+| Prioritize common relations using the first and last frames | **172** | 180 |
+| Prioritize using all demonstration frames | **172** | 180 |
+| Replace the fourth demonstration with one starting from loose blocks, then use the endpoints | **180** | 180 |
+| Use those reset demonstrations from the opposite hidden goal | 0 | 0 |
+
+**The eight missed goals are accounted for exactly.** In 82 templates the first/last-frame rule solved both goals. In the other eight templates both hidden goals produced the same four passive demonstrations, down to every observed scene. Their test histories and post-disturbance scenes were also identical. After both connections are undone, satisfying the union of the two goals requires making three distinct connections. Two transfers can make at most two. Any policy with those inputs and no goal-specific feedback can solve at most one of the two goals per ambiguous template, in expectation for a randomized policy. This gives an upper bound of 172/180, attained by the simple rule. The registered gain from intermediate demonstration frames was zero, including in every template bootstrap resample. This closes the trajectory-priority rule on the prescribed task family. [Collision and preparation-cost checks](blocks_repair_evidence_results.json)
+
+The reset demonstration makes the expert's choice of connection visible. Counting the legal transfers required to clear its initial scene, the four-demonstration set cost 135.83 transfers on average, compared with 131.53 for the four ordinary demonstrations. In an exploratory cost check the first/last-frame rule solved 173/180 using as many whole passive demonstrations as fitted that setup-inclusive budget. Giving it one additional passive demonstration brought it to 175/180 and an average cost of 165.09 transfers. The result concerns a deliberately ambiguous generator and a tight execution budget. At the four-transfer deadline an ordinary endpoint rule already solved all 180. [Implementation](analyze_blocks_repair_execution.py) · [Cost calculation](analyze_blocks_repair_evidence.py)
+
+**External coverage.** We also checked all 19 continuous-control demonstrations in Farama's Franka Kitchen complete-v2 release. Every one reached the four goals simultaneously. Across 4,228 stored observations, a component never left its goal tolerance after reaching it. All 4,209 recorded step rewards agreed with the count of currently achieved goals at the next observation. This completion-selected collection provides no naturally occurring repair cases under the specified criterion. We did not execute alternative policies on these recordings. [Design](kitchen_completion_check_20261128.json) · [Counts](kitchen_completion_check_results.json) · [Farama release](https://huggingface.co/datasets/farama-minari/D4RL/tree/a0fd465d1d9d253b075d532b270e03d8fb4f46e6/kitchen/complete-v2/data)
+
+To reproduce the execution study use Python 3.11 or later and Pillow. The fetcher verifies the upstream Git blobs and the runner checks the pinned SHA-256 manifest. The cost check takes the per-rollout file written by the runner. For the external check, download the release's metadata and HDF5 file into the same directory and install the HDF5 command-line utility `h5dump`.
+
+```sh
+python fetch_blocks_repair_inputs.py /tmp/blocks-repair
+python analyze_blocks_repair_execution.py /tmp/blocks-repair --out /tmp/blocks-results.json --detail /tmp/blocks-rollouts.jsonl
+python analyze_blocks_repair_evidence.py /tmp/blocks-repair /tmp/blocks-rollouts.jsonl --out /tmp/blocks-evidence.json
+BLOCKS_REPAIR_INPUT=/tmp/blocks-repair python -m unittest test_blocks_repair_execution
+python analyze_kitchen_completion_check.py /path/to/kitchen-data --out /tmp/kitchen-results.json
+```
+
 ## Can a pair of demonstrations tell us which alignment method to trust?
 
 We hid the verbs attached to one object at a time. A verb–object pair originally unique in both demonstrations gives an exercise with a known answer. The exercise asks which occurrence to select after every verb for that object has been hidden. For the real repeated action, only exercises on other objects vote on the matching policy. The predictor receives the two full human transcripts and scores every repeated action before the evaluator looks up the marked occurrence. [Registered design](occurrence_reliability_20261128.json) · [Predictor](occurrence_reliability_matchers.py)

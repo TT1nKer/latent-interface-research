@@ -1,0 +1,31 @@
+{
+  "input_rollout_sha256": "c1c858125760acec3361eeb1031e1d52ec45904559c706704fc2ec5373b29455",
+  "templates": 90,
+  "tasks": 180,
+  "evidence_groups": [
+    {
+      "identical_observed_support": false,
+      "both_tasks_solved_count": 2,
+      "templates": 82
+    },
+    {
+      "identical_observed_support": true,
+      "both_tasks_solved_count": 1,
+      "templates": 8
+    }
+  ],
+  "exact_rgb_collision_templates": 8,
+  "cost_means": {
+    "preparation": 12.844444444444445,
+    "reset_with_setup": 135.83333333333334,
+    "ordinary_four": 131.53333333333333,
+    "budget_unused": 4.116666666666666,
+    "within_moves": 131.71666666666667,
+    "within_demos": 4.0777777777777775,
+    "one_extra_moves": 165.09444444444443,
+    "one_extra_demos": 5.0777777777777775
+  },
+  "passive_first_last_all_four_within_reset_cost": 173,
+  "passive_first_last_all_four_one_more_demo": 175,
+  "note": "Descriptive check after scoring. Preparing the fourth reset demonstration starts from its paired passive start. One legal relocation per non-table block is necessary and sufficient to clear it. The same first three demos are used. Within-budget counts whole passive demonstrations. The one-extra comparator may exceed that budget."
+}
