@@ -1,0 +1,502 @@
+{
+  "fit_sha256": "3a5cb6b63a6c3683e3ab1f4e4388c56eed3fb0103d777211aef57f4ce12465d5",
+  "verified_episodes": 8192,
+  "new_demonstrations": [
+    {
+      "arm": "pilot_1",
+      "seed": 756001,
+      "mse_before": 0.2810801565647125,
+      "mse_after": 0.20788638293743134,
+      "sha256": "46f9be98d5010a28438b4b3f137bfb2e932d576bad75c52b802bc2777e2965bc"
+    },
+    {
+      "arm": "pilot_2",
+      "seed": 756004,
+      "mse_before": 0.24801592528820038,
+      "mse_after": 0.19407591223716736,
+      "sha256": "3f9b97c7fdca16ce3a73798ca8aedbff7258408cf8029b812eb3df4f6cd2379d"
+    },
+    {
+      "arm": "target_1",
+      "seed": 756008,
+      "mse_before": 0.31467658281326294,
+      "mse_after": 0.23622296750545502,
+      "sha256": "78c8ce82d69193adc69bb561ecf6e0786a21bc293307eea8121b3de00c65232f"
+    },
+    {
+      "arm": "target_2",
+      "seed": 756011,
+      "mse_before": 0.3925233781337738,
+      "mse_after": 0.2960519790649414,
+      "sha256": "3ac20805d48f09ffbd58ce8c73922a13060773f9c24ec3e6960fef5e9daf6505"
+    },
+    {
+      "arm": "target_3",
+      "seed": 756017,
+      "mse_before": 0.3607608377933502,
+      "mse_after": 0.2767973244190216,
+      "sha256": "e6244e49e852c4624905200a16453c064b7c70613ce3bea1e77e988a853d959b"
+    },
+    {
+      "arm": "target_4",
+      "seed": 756019,
+      "mse_before": 0.3365117013454437,
+      "mse_after": 0.25832149386405945,
+      "sha256": "be371abeac4a3028a1f2551844ddfde6ab93ffd300f8ae7cf573a2acde57070a"
+    }
+  ],
+  "starts": 1024,
+  "baseline_successes": 1014,
+  "target_positive_starts": 39,
+  "pilot": {
+    "flagged": 23,
+    "captured": 11,
+    "false_positives": 12,
+    "missed": 28,
+    "precision": 0.4782608695652174,
+    "recall": 0.28205128205128205,
+    "unflagged_risk": 0.028254288597376387
+  },
+  "distance": {
+    "flagged": 23,
+    "captured": 2,
+    "false_positives": 21,
+    "missed": 37,
+    "precision": 0.08695652173913043,
+    "recall": 0.05128205128205128,
+    "unflagged_risk": 0.03733602421796166
+  },
+  "flag_overlap": 1,
+  "captured_by_both": 0,
+  "additional_captured": 9,
+  "capture_difference_per_1000_baseline_successes": 8.875739644970414,
+  "bootstrap_95_per_1000": [
+    1.9723865877712032,
+    15.779092702169626
+  ],
+  "minimum_events_met": true,
+  "advance": true,
+  "by_target": {
+    "target_1": {
+      "losses": 8,
+      "pilot": {
+        "flagged": 23,
+        "captured": 1,
+        "false_positives": 22,
+        "missed": 7,
+        "precision": 0.043478260869565216,
+        "recall": 0.125,
+        "unflagged_risk": 0.007063572149344097
+      },
+      "distance": {
+        "flagged": 23,
+        "captured": 0,
+        "false_positives": 23,
+        "missed": 8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "unflagged_risk": 0.008072653884964682
+      }
+    },
+    "target_2": {
+      "losses": 11,
+      "pilot": {
+        "flagged": 23,
+        "captured": 2,
+        "false_positives": 21,
+        "missed": 9,
+        "precision": 0.08695652173913043,
+        "recall": 0.18181818181818182,
+        "unflagged_risk": 0.009081735620585268
+      },
+      "distance": {
+        "flagged": 23,
+        "captured": 1,
+        "false_positives": 22,
+        "missed": 10,
+        "precision": 0.043478260869565216,
+        "recall": 0.09090909090909091,
+        "unflagged_risk": 0.010090817356205853
+      }
+    },
+    "target_3": {
+      "losses": 17,
+      "pilot": {
+        "flagged": 23,
+        "captured": 5,
+        "false_positives": 18,
+        "missed": 12,
+        "precision": 0.21739130434782608,
+        "recall": 0.29411764705882354,
+        "unflagged_risk": 0.012108980827447022
+      },
+      "distance": {
+        "flagged": 23,
+        "captured": 0,
+        "false_positives": 23,
+        "missed": 17,
+        "precision": 0.0,
+        "recall": 0.0,
+        "unflagged_risk": 0.017154389505549948
+      }
+    },
+    "target_4": {
+      "losses": 11,
+      "pilot": {
+        "flagged": 23,
+        "captured": 5,
+        "false_positives": 18,
+        "missed": 6,
+        "precision": 0.21739130434782608,
+        "recall": 0.45454545454545453,
+        "unflagged_risk": 0.006054490413723511
+      },
+      "distance": {
+        "flagged": 23,
+        "captured": 1,
+        "false_positives": 22,
+        "missed": 10,
+        "precision": 0.043478260869565216,
+        "recall": 0.09090909090909091,
+        "unflagged_risk": 0.010090817356205853
+      }
+    }
+  },
+  "seed_sets": {
+    "pilot": [
+      757102,
+      757115,
+      757146,
+      757153,
+      757213,
+      757238,
+      757298,
+      757311,
+      757421,
+      757472,
+      757478,
+      757520,
+      757573,
+      757587,
+      757594,
+      757619,
+      757653,
+      757664,
+      757719,
+      757763,
+      757897,
+      757937,
+      758023
+    ],
+    "distance": [
+      757002,
+      757031,
+      757077,
+      757096,
+      757146,
+      757165,
+      757342,
+      757403,
+      757418,
+      757485,
+      757543,
+      757578,
+      757614,
+      757670,
+      757674,
+      757702,
+      757732,
+      757874,
+      757912,
+      757979,
+      757980,
+      757985,
+      757997
+    ],
+    "target": [
+      757012,
+      757013,
+      757028,
+      757035,
+      757093,
+      757115,
+      757153,
+      757164,
+      757166,
+      757213,
+      757263,
+      757280,
+      757311,
+      757315,
+      757345,
+      757347,
+      757348,
+      757383,
+      757389,
+      757397,
+      757441,
+      757472,
+      757501,
+      757520,
+      757578,
+      757594,
+      757619,
+      757653,
+      757657,
+      757664,
+      757702,
+      757719,
+      757775,
+      757819,
+      757891,
+      757924,
+      757977,
+      757999,
+      758009
+    ]
+  },
+  "updates": {
+    "pilot_1": {
+      "starts": 1024,
+      "old_success": 1014,
+      "new_success": 1008,
+      "retained": 999,
+      "failed_both": 1,
+      "lost": 15,
+      "gained": 9,
+      "conditional_loss": 0.014792899408284023,
+      "conditional_loss_wilson95": [
+        0.008984906989897507,
+        0.024263354345324582
+      ],
+      "net_points": -0.5859375,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        757102,
+        757146,
+        757238,
+        757311,
+        757421,
+        757478,
+        757520,
+        757573,
+        757587,
+        757594,
+        757664,
+        757719,
+        757763,
+        757897,
+        757937
+      ],
+      "gained_seeds": [
+        757034,
+        757187,
+        757225,
+        757267,
+        757354,
+        757416,
+        757659,
+        757734,
+        757931
+      ]
+    },
+    "pilot_2": {
+      "starts": 1024,
+      "old_success": 1014,
+      "new_success": 1012,
+      "retained": 1003,
+      "failed_both": 1,
+      "lost": 11,
+      "gained": 9,
+      "conditional_loss": 0.010848126232741617,
+      "conditional_loss_wilson95": [
+        0.006068072213881297,
+        0.019320418888293812
+      ],
+      "net_points": -0.1953125,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        757115,
+        757153,
+        757213,
+        757298,
+        757472,
+        757520,
+        757594,
+        757619,
+        757653,
+        757719,
+        758023
+      ],
+      "gained_seeds": [
+        757034,
+        757187,
+        757225,
+        757267,
+        757354,
+        757416,
+        757659,
+        757734,
+        757931
+      ]
+    },
+    "target_1": {
+      "starts": 1024,
+      "old_success": 1014,
+      "new_success": 1013,
+      "retained": 1006,
+      "failed_both": 3,
+      "lost": 8,
+      "gained": 7,
+      "conditional_loss": 0.007889546351084813,
+      "conditional_loss_wilson95": [
+        0.0040030779852879995,
+        0.015490585442101882
+      ],
+      "net_points": -0.09765625,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        757093,
+        757345,
+        757383,
+        757472,
+        757501,
+        757775,
+        757977,
+        757999
+      ],
+      "gained_seeds": [
+        757034,
+        757187,
+        757267,
+        757354,
+        757659,
+        757734,
+        757931
+      ]
+    },
+    "target_2": {
+      "starts": 1024,
+      "old_success": 1014,
+      "new_success": 1011,
+      "retained": 1003,
+      "failed_both": 2,
+      "lost": 11,
+      "gained": 8,
+      "conditional_loss": 0.010848126232741617,
+      "conditional_loss_wilson95": [
+        0.006068072213881297,
+        0.019320418888293812
+      ],
+      "net_points": -0.29296875,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        757028,
+        757213,
+        757263,
+        757315,
+        757348,
+        757397,
+        757441,
+        757578,
+        757594,
+        757819,
+        757924
+      ],
+      "gained_seeds": [
+        757034,
+        757187,
+        757267,
+        757354,
+        757416,
+        757659,
+        757734,
+        757931
+      ]
+    },
+    "target_3": {
+      "starts": 1024,
+      "old_success": 1014,
+      "new_success": 1006,
+      "retained": 997,
+      "failed_both": 1,
+      "lost": 17,
+      "gained": 9,
+      "conditional_loss": 0.016765285996055226,
+      "conditional_loss_wilson95": [
+        0.010493417614454227,
+        0.026684728837291345
+      ],
+      "net_points": -0.78125,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        757012,
+        757013,
+        757035,
+        757115,
+        757164,
+        757166,
+        757347,
+        757389,
+        757397,
+        757520,
+        757619,
+        757657,
+        757664,
+        757719,
+        757775,
+        757924,
+        758009
+      ],
+      "gained_seeds": [
+        757034,
+        757187,
+        757225,
+        757267,
+        757354,
+        757659,
+        757734,
+        757744,
+        757931
+      ]
+    },
+    "target_4": {
+      "starts": 1024,
+      "old_success": 1014,
+      "new_success": 1010,
+      "retained": 1003,
+      "failed_both": 3,
+      "lost": 11,
+      "gained": 7,
+      "conditional_loss": 0.010848126232741617,
+      "conditional_loss_wilson95": [
+        0.006068072213881297,
+        0.019320418888293812
+      ],
+      "net_points": -0.390625,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        757153,
+        757213,
+        757280,
+        757311,
+        757397,
+        757472,
+        757501,
+        757653,
+        757702,
+        757891,
+        757924
+      ],
+      "gained_seeds": [
+        757034,
+        757187,
+        757267,
+        757354,
+        757659,
+        757734,
+        757931
+      ]
+    }
+  }
+}

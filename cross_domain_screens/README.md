@@ -1,5 +1,9 @@
 # Transfer and expert selection across three domains
 
+## Which robot starts regress after adding one correct demonstration?
+
+A published PandaPush policy lost 8 of 1,014 previously solved starts and rescued 7 of 10 failures in one held-out update. Across four fresh updates, 39 distinct starts regressed. Testing two earlier updates identified 11 of those 39 in 23 selected starts. The same number of starts ranked by the original policy's final distance found two. A post-hoc settling-time ranking found seven. [Paired trajectories, controls and reproduction](panda_push/README.md)
+
 ## What does a demonstration update make the learner forget?
 
 A released temporal learner improved its rule-error score while newly rejecting valid behavior from another person on 21 of 56 improvements. A protective update gained 1.17 points in the Rice environment and 0.64 on a second cohort with native navigation rewards. Voting achieved higher external success. [Experiments, source data and reproduction](HUMAN_DEMONSTRATION_TRANSFER.md)

@@ -7,6 +7,10 @@ a validated new method. Further evaluation code, methodology, and positive or
 negative findings will be released as the pilot progresses, subject to upstream
 model, code, and data licences.
 
+## Paired robot policy updates in simulation
+
+After a published PandaPush policy learned from one correct demonstration, one update lost eight previously solved starts and rescued seven failures. On an independent panel, two pilot updates identified 11 of 39 later losses within 23 flagged starts. Final distance selected two and an exploratory settling-time rule selected seven at the same budget of 23 starts. The data contain 9,856 complete episodes from 1,152 distinct test starts. [Robot experiments, data and code](cross_domain_screens/panda_push/README.md)
+
 ## Transferring a marked action between demonstrations
 
 The latest human-demonstration experiments follow individual solutions across a learner update. Twenty-one of 56 improvements on a released rule metric newly excluded valid behavior from another person. An independent cohort of 58 demonstrators established the limit of a proposed protective update. [Human demonstration results and reproduction](cross_domain_screens/HUMAN_DEMONSTRATION_TRANSFER.md)

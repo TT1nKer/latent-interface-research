@@ -1,0 +1,42 @@
+{
+  "status": "Exploratory, selected after reviewing the registered 1024-start result.",
+  "metric": "First step (including reset) after which the original actor's cube stays within 5 cm through step 50. Rank latest first, ties by increasing seed.",
+  "selected_count": 23,
+  "selected_seeds": [
+    757040,
+    757112,
+    757149,
+    757156,
+    757176,
+    757193,
+    757213,
+    757229,
+    757233,
+    757298,
+    757311,
+    757348,
+    757353,
+    757389,
+    757405,
+    757408,
+    757409,
+    757483,
+    757520,
+    757619,
+    757713,
+    757719,
+    758010
+  ],
+  "captured": 7,
+  "total_target_losses": 39,
+  "precision": 0.30434782608695654,
+  "recall": 0.1794871794871795,
+  "captured_in_common_with_pilot": 5,
+  "cutoff_settling_step": 13,
+  "tied_at_cutoff": 11,
+  "slots_at_cutoff": 9,
+  "capture_range_across_cutoff_tie_orders": [
+    5,
+    7
+  ]
+}

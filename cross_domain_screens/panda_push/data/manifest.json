@@ -1,0 +1,22 @@
+{
+  "paired_128.zip": {
+    "sha256": "a6a15eb9252783849c2aac262810d24627da1444dbd4b3bba48b29768b25cb60",
+    "bytes": 12050843
+  },
+  "paired_1024_a.zip": {
+    "sha256": "9223c524b3817adf3caf381884f46e771f2a842f0519275357057621a63fc570",
+    "bytes": 29634235
+  },
+  "paired_1024_b.zip": {
+    "sha256": "0c343a52eebbb513e63cb7dedd4821e66edc4a82c1c285556561c8bac6b0bb93",
+    "bytes": 29653930
+  },
+  "outcomes_128.csv": {
+    "sha256": "f78e2a3ed31dfd2a8fabd0def380f03e53939431ec7ec6b938367ee97ea46626",
+    "bytes": 44258
+  },
+  "outcomes_1024.csv": {
+    "sha256": "c0caed5b0e88a90e409f8c00804744ae651c724eee1b934806ab0ed383d08077",
+    "bytes": 263632
+  }
+}

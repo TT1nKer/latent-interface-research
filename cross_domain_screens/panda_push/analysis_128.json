@@ -1,0 +1,506 @@
+{
+  "verified_starts": 128,
+  "native_episodes": 1664,
+  "independent_demonstrations": [
+    752001,
+    752009,
+    752015,
+    752023
+  ],
+  "same_state_pairing_modes": {
+    "fresh_world": 128
+  },
+  "fit_sha256": "da35a03820c7191d2334e162c4ea1d8fdc6a25e3c460af98ca9248dda769bfcb",
+  "slurm_shards": [
+    "12519203",
+    "12519204",
+    "12519205",
+    "12519202"
+  ],
+  "success": {
+    "warm_vs_published": {
+      "starts": 128,
+      "old_success": 128,
+      "new_success": 127,
+      "retained": 127,
+      "failed_both": 0,
+      "lost": 1,
+      "gained": 0,
+      "conditional_loss": 0.0078125,
+      "conditional_loss_wilson95": [
+        0.0013804318928742412,
+        0.04292625943886061
+      ],
+      "net_points": -0.78125,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        753057
+      ],
+      "gained_seeds": []
+    },
+    "replay_vs_warm": {
+      "starts": 128,
+      "old_success": 127,
+      "new_success": 126,
+      "retained": 126,
+      "failed_both": 1,
+      "lost": 1,
+      "gained": 0,
+      "conditional_loss": 0.007874015748031496,
+      "conditional_loss_wilson95": [
+        0.0013913120414446173,
+        0.043254008129582314
+      ],
+      "net_points": -0.78125,
+      "adequate_opportunity": true,
+      "lost_seeds": [
+        753094
+      ],
+      "gained_seeds": []
+    },
+    "forks": [
+      {
+        "demo_seed": 752001,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 0,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.0078125,
+          "conditional_loss_wilson95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753057
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 127,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 1,
+          "lost": 0,
+          "gained": 0,
+          "conditional_loss": 0.0,
+          "conditional_loss_wilson95": [
+            0.0,
+            0.029359645293763368
+          ],
+          "net_points": 0.0,
+          "adequate_opportunity": true,
+          "lost_seeds": [],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 127,
+          "only_new_failed": 0,
+          "only_replay_failed": 1,
+          "both_failed": 0,
+          "neither_failed": 126,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      },
+      {
+        "demo_seed": 752009,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 125,
+          "retained": 125,
+          "failed_both": 0,
+          "lost": 3,
+          "gained": 0,
+          "conditional_loss": 0.0234375,
+          "conditional_loss_wilson95": [
+            0.008002416396755481,
+            0.06664374505143222
+          ],
+          "net_points": -2.34375,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753057,
+            753060,
+            753091
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 127,
+          "new_success": 126,
+          "retained": 126,
+          "failed_both": 1,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.007874015748031496,
+          "conditional_loss_wilson95": [
+            0.0013913120414446173,
+            0.043254008129582314
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753062
+          ],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 127,
+          "only_new_failed": 1,
+          "only_replay_failed": 1,
+          "both_failed": 0,
+          "neither_failed": 125,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      },
+      {
+        "demo_seed": 752015,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 0,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.0078125,
+          "conditional_loss_wilson95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753091
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 127,
+          "new_success": 126,
+          "retained": 126,
+          "failed_both": 1,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.007874015748031496,
+          "conditional_loss_wilson95": [
+            0.0013913120414446173,
+            0.043254008129582314
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753091
+          ],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 127,
+          "only_new_failed": 1,
+          "only_replay_failed": 1,
+          "both_failed": 0,
+          "neither_failed": 125,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      },
+      {
+        "demo_seed": 752023,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 126,
+          "retained": 126,
+          "failed_both": 0,
+          "lost": 2,
+          "gained": 0,
+          "conditional_loss": 0.015625,
+          "conditional_loss_wilson95": [
+            0.004295449710144082,
+            0.055180976679817195
+          ],
+          "net_points": -1.5625,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753057,
+            753060
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 127,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 1,
+          "lost": 0,
+          "gained": 0,
+          "conditional_loss": 0.0,
+          "conditional_loss_wilson95": [
+            0.0,
+            0.029359645293763368
+          ],
+          "net_points": 0.0,
+          "adequate_opportunity": true,
+          "lost_seeds": [],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 127,
+          "only_new_failed": 0,
+          "only_replay_failed": 1,
+          "both_failed": 0,
+          "neither_failed": 126,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      }
+    ]
+  },
+  "ever": {
+    "warm_vs_published": {
+      "starts": 128,
+      "old_success": 128,
+      "new_success": 128,
+      "retained": 128,
+      "failed_both": 0,
+      "lost": 0,
+      "gained": 0,
+      "conditional_loss": 0.0,
+      "conditional_loss_wilson95": [
+        0.0,
+        0.029136956273508416
+      ],
+      "net_points": 0.0,
+      "adequate_opportunity": true,
+      "lost_seeds": [],
+      "gained_seeds": []
+    },
+    "replay_vs_warm": {
+      "starts": 128,
+      "old_success": 128,
+      "new_success": 128,
+      "retained": 128,
+      "failed_both": 0,
+      "lost": 0,
+      "gained": 0,
+      "conditional_loss": 0.0,
+      "conditional_loss_wilson95": [
+        0.0,
+        0.029136956273508416
+      ],
+      "net_points": 0.0,
+      "adequate_opportunity": true,
+      "lost_seeds": [],
+      "gained_seeds": []
+    },
+    "forks": [
+      {
+        "demo_seed": 752001,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 128,
+          "retained": 128,
+          "failed_both": 0,
+          "lost": 0,
+          "gained": 0,
+          "conditional_loss": 0.0,
+          "conditional_loss_wilson95": [
+            0.0,
+            0.029136956273508416
+          ],
+          "net_points": 0.0,
+          "adequate_opportunity": true,
+          "lost_seeds": [],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 128,
+          "retained": 128,
+          "failed_both": 0,
+          "lost": 0,
+          "gained": 0,
+          "conditional_loss": 0.0,
+          "conditional_loss_wilson95": [
+            0.0,
+            0.029136956273508416
+          ],
+          "net_points": 0.0,
+          "adequate_opportunity": true,
+          "lost_seeds": [],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 128,
+          "only_new_failed": 0,
+          "only_replay_failed": 0,
+          "both_failed": 0,
+          "neither_failed": 128,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      },
+      {
+        "demo_seed": 752009,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 126,
+          "retained": 126,
+          "failed_both": 0,
+          "lost": 2,
+          "gained": 0,
+          "conditional_loss": 0.015625,
+          "conditional_loss_wilson95": [
+            0.004295449710144082,
+            0.055180976679817195
+          ],
+          "net_points": -1.5625,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753060,
+            753091
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 0,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.0078125,
+          "conditional_loss_wilson95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753062
+          ],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 128,
+          "only_new_failed": 1,
+          "only_replay_failed": 0,
+          "both_failed": 0,
+          "neither_failed": 127,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      },
+      {
+        "demo_seed": 752015,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 0,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.0078125,
+          "conditional_loss_wilson95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753091
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 0,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.0078125,
+          "conditional_loss_wilson95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753091
+          ],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 128,
+          "only_new_failed": 1,
+          "only_replay_failed": 0,
+          "both_failed": 0,
+          "neither_failed": 127,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      },
+      {
+        "demo_seed": 752023,
+        "direct": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 127,
+          "retained": 127,
+          "failed_both": 0,
+          "lost": 1,
+          "gained": 0,
+          "conditional_loss": 0.0078125,
+          "conditional_loss_wilson95": [
+            0.0013804318928742412,
+            0.04292625943886061
+          ],
+          "net_points": -0.78125,
+          "adequate_opportunity": true,
+          "lost_seeds": [
+            753060
+          ],
+          "gained_seeds": []
+        },
+        "with_replay": {
+          "starts": 128,
+          "old_success": 128,
+          "new_success": 128,
+          "retained": 128,
+          "failed_both": 0,
+          "lost": 0,
+          "gained": 0,
+          "conditional_loss": 0.0,
+          "conditional_loss_wilson95": [
+            0.0,
+            0.029136956273508416
+          ],
+          "net_points": 0.0,
+          "adequate_opportunity": true,
+          "lost_seeds": [],
+          "gained_seeds": []
+        },
+        "matched_control": {
+          "warm_success": 128,
+          "only_new_failed": 0,
+          "only_replay_failed": 0,
+          "both_failed": 0,
+          "neither_failed": 128,
+          "mcnemar_exact_two_sided_descriptive": 1.0
+        }
+      }
+    ]
+  }
+}
