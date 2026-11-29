@@ -1,0 +1,8 @@
+{
+  "stage": "Collection-only correction before evaluating any holdout start",
+  "failed_collection_job": 12519187,
+  "diagnostic_job": 12519190,
+  "observations": "Zero qualifying demonstrations among 400 attempts. Four fixed diagnostic trajectories all approached and pushed the cube. Seeds 751000 and 751001 came within 0.0312 and 0.0297 m of the goal but overshot to 0.819 and 0.897 m. Seed 752000 coasted past the goal even after the hand retracted. The released neural policy completed 7 of 8 separate calibration starts. Resetting the same Bullet client reproduced a full repeated published-policy trajectory bitwise in only 1 of those 8.",
+  "change": "Limit the scripted teacher's horizontal push displacement command to 7 mm per environment step and begin retraction at 35 mm. Keep the original start pools, minimum 90 mm start distance, exact action replay, final 50 mm native success criterion and first-four selection. Use the preregistered independently reconstructed full-state-matched fresh-world option if the integration pairing check selects it.",
+  "evaluation": "No modification to the policy updates, replay controls, held-out seeds or endpoints."
+}
