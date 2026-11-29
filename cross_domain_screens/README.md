@@ -1,5 +1,9 @@
 # Transfer and expert selection across three domains
 
+## What does a demonstration update make the learner forget?
+
+A released temporal learner improved its rule-error score while newly rejecting valid behavior from another person on 21 of 56 improvements. A protective update gained 1.17 points in the Rice environment and 0.64 on a second cohort with native navigation rewards. Voting achieved higher external success. [Experiments, source data and reproduction](HUMAN_DEMONSTRATION_TRANSFER.md)
+
 ## Can the learner choose a better second demonstration?
 
 We tested the cost of choosing what to change in a teaching scene and the effect on complete tasks in other scenes. Previous work already selects teaching environments to discriminate reward functions, queries candidate spatial arrangements, and uses human feedback to distinguish manipulation reference frames. Our experiments compare adaptive choices with simple fixed changes, charge the movements involved, and vary which valid answer the demonstrator gives. [Environment design for IRL](https://arxiv.org/abs/2210.14972v3) · [Active transferable reward inference](https://arxiv.org/abs/2611.03296v1) · [GEM](https://proceedings.mlr.press/v162/netanyahu22a.html) · [LIRA](https://proceedings.mlr.press/v155/franzese21a.html)

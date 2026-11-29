@@ -9,6 +9,8 @@ model, code, and data licences.
 
 ## Transferring a marked action between demonstrations
 
+The latest human-demonstration experiments follow individual solutions across a learner update. Twenty-one of 56 improvements on a released rule metric newly excluded valid behavior from another person. An independent cohort of 58 demonstrators established the limit of a proposed protective update. [Human demonstration results and reproduction](cross_domain_screens/HUMAN_DEMONSTRATION_TRANSFER.md)
+
 Choosing which blocks to undo before a demonstration solved 180/180 controlled goals but saved 2.12% in total teaching movements. In a separate BabyAI experiment, a fixed half-turn exceeded the adaptive teaching rule under both tested expert styles. On fresh rooms a second, independently implemented demonstrator chose a valid but more distant door in 120/768 tasks. [Complete-task results, physical costs and goal inference](cross_domain_screens/README.md#can-the-learner-choose-a-better-second-demonstration)
 
 In a paired execution test, continuing an old plan after undoing one installed connection failed on all 102 original Blocks World goals. Restoring the checkpoint succeeded on all 102. On a constructed partial-goal extension, a rule using just the first and last demonstration pictures solved 172/180 goals across every fault at a two-transfer deadline. Eight pairs of hidden goals had indistinguishable demonstrations, giving an exact upper bound of 172 for those inputs. Changing the starting condition of one demonstration resolved the ambiguity. [Execution results, proof and teaching costs](cross_domain_screens/README.md#which-disturbed-block-needs-to-go-back)
