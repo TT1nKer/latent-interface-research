@@ -1,0 +1,47 @@
+{
+  "gym": {
+    "filename": "gym-0.21.0.tar.gz",
+    "sha256": "0fd1ce165c754b4017e37a617b097c032b8c3feb8a0394ccc8777c7c50dddff3",
+    "url": "https://files.pythonhosted.org/packages/4b/48/920cea66177b865663fde5a9390a59de0ef3b642ad98106ac1d8717d7005/gym-0.21.0.tar.gz"
+  },
+  "stable_baselines3": {
+    "filename": "stable_baselines3-1.5.1a8-py3-none-any.whl",
+    "sha256": "d9c60aa5e821eb29761849b0c94c0f89082a8aa5c0a233b6ad8bd77286751c7f",
+    "url": "https://files.pythonhosted.org/packages/d8/f5/9dd001c3580a3fd7c6bb55e3deae09a6a665591b172c69f3f4f9bf997cf9/stable_baselines3-1.5.1a8-py3-none-any.whl"
+  },
+  "sb3_contrib": {
+    "filename": "sb3_contrib-1.5.1a8-py3-none-any.whl",
+    "sha256": "91606cef174e4f7b6e71d50d915d9743c14b9393c37d572f28b3d51f9daf5a35",
+    "url": "https://files.pythonhosted.org/packages/87/3a/eb2eb85182d9f7da5742260ea6ebd1310b2b8c0c9c5b0b3d25768bc3b2e6/sb3_contrib-1.5.1a8-py3-none-any.whl"
+  },
+  "panda_gym": {
+    "filename": "panda_gym-1.1.1-py3-none-any.whl",
+    "sha256": "dbdd8fa1b3a1b72adcf79819461f81add24115f8ec0c7cf481a3112ed82f84f7",
+    "url": "https://files.pythonhosted.org/packages/b0/35/ff7c7685276efc65689d7fea4a57b193b0db4cb168a2ff988bcfde3c267a/panda_gym-1.1.1-py3-none-any.whl"
+  },
+  "pybullet": {
+    "filename": "pybullet-3.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "6f71d0bed6824875b521066571d612274f1d2dead3ede50f8fbdde1946ec0c40",
+    "url": "https://files.pythonhosted.org/packages/e9/56/2a0a0b46cf65d2dd533a3f3a5647d63a1e4558646eab3a57a8e502b78c82/pybullet-3.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  "pandas": {
+    "filename": "pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+    "sha256": "7a0a56cef15fd1586726dace5616db75ebcfec9179a3a55e78f72c5639fa2a23",
+    "url": "https://files.pythonhosted.org/packages/49/e2/79e46612dc25ebc7603dc11c560baa7266c90f9e48537ecf1a02a0dd6bff/pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+  },
+  "pytz": {
+    "filename": "pytz-2024.2-py2.py3-none-any.whl",
+    "sha256": "31c7c1817eb7fae7ca4b8c7ee50c72f93aa2dd863de768e1ef4245d426aa0725",
+    "url": "https://files.pythonhosted.org/packages/11/c3/005fcca25ce078d2cc29fd559379817424e94885510568bc1bc53d7d5846/pytz-2024.2-py2.py3-none-any.whl"
+  },
+  "cloudpickle": {
+    "filename": "cloudpickle-2.2.1-py3-none-any.whl",
+    "sha256": "61f594d1f4c295fa5cd9014ceb3a1fc4a70b0de1164b94fbc2d854ccba056f9f",
+    "url": "https://files.pythonhosted.org/packages/15/80/44286939ca215e88fa827b2aeb6fa3fd2b4a7af322485c7170d6f9fd96e0/cloudpickle-2.2.1-py3-none-any.whl"
+  },
+  "actor": {
+    "filename": "tqc-PandaPickAndPlace-v1.zip",
+    "sha256": "bfc66ba2d6f0a964c03aaa226d57c312b9712e4f7ff9e126aaf118ff6637ef3a",
+    "url": "https://huggingface.co/sb3/tqc-PandaPickAndPlace-v1/resolve/b1c430a05d0e9c229028f0bcd2f7a8abd0986315/tqc-PandaPickAndPlace-v1.zip"
+  }
+}
