@@ -1,0 +1,10 @@
+{
+  "control_pick_place.zip": {
+    "sha256": "ea7c10891e67f55d7af0d025ca75cf545a5a4353fc0212c6c4b92862955874b5",
+    "bytes": 3455716
+  },
+  "control_push.zip": {
+    "sha256": "ff2c4cd2c83152c1e94c5b33100d6ee47e11e7ec863e850718a0c4f3acd6221e",
+    "bytes": 854742
+  }
+}

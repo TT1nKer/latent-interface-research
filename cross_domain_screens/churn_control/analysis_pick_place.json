@@ -1,0 +1,187 @@
+{
+  "task": "pick_place",
+  "fit_sha256": "c2b1a08cc24f6b86f6d537a374f5ba75caba4ce4de210b8b5e7714205e1ec932",
+  "target_function_size": 0.08138435023526351,
+  "function_size": {
+    "pilot_1": 0.0980389416217804,
+    "pilot_2": 0.09032498300075531,
+    "target_1": 0.057777296751737595,
+    "target_2": 0.07457179576158524,
+    "target_3": 0.08077290654182434,
+    "target_4": 0.08682017773389816,
+    "noise_fn_1": 0.08138436079025269,
+    "noise_fn_2": 0.08138435333967209,
+    "noise_fn_3": 0.08138435333967209,
+    "noise_fn_4": 0.0813843384385109,
+    "noise_small_1": 0.020346084609627724,
+    "noise_small_2": 0.020346086472272873,
+    "noise_w_1": 0.00817958451807499,
+    "noise_w_2": 0.008362331427633762,
+    "shuffle_1": 0.03841007500886917,
+    "shuffle_2": 0.06569389998912811
+  },
+  "norm_ratio": {
+    "pilot_1": 0.0005466930451802909,
+    "pilot_2": 0.0005686911172233522,
+    "target_1": 0.0006960687460377812,
+    "target_2": 0.000593186414334923,
+    "target_3": 0.0005843617836944759,
+    "target_4": 0.0005221189931035042,
+    "noise_fn_1": 0.0062663257122039795,
+    "noise_fn_2": 0.0059267617762088776,
+    "noise_fn_3": 0.0055169579572975636,
+    "noise_fn_4": 0.005088034551590681,
+    "noise_small_1": 0.0014552187640219927,
+    "noise_small_2": 0.0014322643401101232,
+    "noise_w_1": 0.0005838248180225492,
+    "noise_w_2": 0.0005838250508531928,
+    "shuffle_1": 0.000684225233271718,
+    "shuffle_2": 0.0005912108463235199
+  },
+  "starts": 3072,
+  "eligible": 2994,
+  "baseline_failures": 78,
+  "label": "generic_fragility",
+  "magnitude": {
+    "rho_loss": 1.2933673469387756,
+    "rho_loss_95": [
+      1.1373588039867109,
+      1.4764218154267281
+    ],
+    "rho_rescue": 1.0054945054945055,
+    "rho_rescue_95": [
+      0.9405373897213275,
+      1.0750063775510206
+    ]
+  },
+  "location": {
+    "R": 0.8536762793419599,
+    "R_95": [
+      0.7322406085383693,
+      0.9824867296509215
+    ],
+    "lift": {
+      "demo_demo": 8.523376765575385,
+      "noise_fn_demo": 7.276204564666103,
+      "noise_fn_noise_fn": 5.192191418059103,
+      "noise_small_demo": 7.498886827458255,
+      "noise_w_demo": 9.425314806773773,
+      "shuffle_demo": 7.9722553254878585
+    },
+    "jaccard": {
+      "demo_demo": 0.10227746763972441,
+      "noise_fn_demo": 0.09916357261991547,
+      "noise_fn_noise_fn": 0.07914971040163661,
+      "noise_small_demo": 0.08059716597476564,
+      "noise_w_demo": 0.0939784307024979,
+      "shuffle_demo": 0.09808753543161226
+    }
+  },
+  "screen": {
+    "noise_flags": 153,
+    "target_positive": 207,
+    "noise_captured": 60,
+    "settling_captured": 69,
+    "noise_minus_settling_per_1000": -3.006012024048096,
+    "noise_minus_settling_95": [
+      -7.684661603456193,
+      1.6722408026755853
+    ],
+    "pilot_flags": 110,
+    "pilot_captured": 53,
+    "captured_by_noise_and_pilot": 26
+  },
+  "arms": {
+    "pilot_1": {
+      "losses": 55,
+      "rescues": 55
+    },
+    "pilot_2": {
+      "losses": 68,
+      "rescues": 68
+    },
+    "target_1": {
+      "losses": 70,
+      "rescues": 61
+    },
+    "target_2": {
+      "losses": 65,
+      "rescues": 62
+    },
+    "target_3": {
+      "losses": 62,
+      "rescues": 64
+    },
+    "target_4": {
+      "losses": 72,
+      "rescues": 54
+    },
+    "noise_fn_1": {
+      "losses": 83,
+      "rescues": 61
+    },
+    "noise_fn_2": {
+      "losses": 78,
+      "rescues": 65
+    },
+    "noise_fn_3": {
+      "losses": 100,
+      "rescues": 58
+    },
+    "noise_fn_4": {
+      "losses": 77,
+      "rescues": 60
+    },
+    "noise_small_1": {
+      "losses": 61,
+      "rescues": 61
+    },
+    "noise_small_2": {
+      "losses": 49,
+      "rescues": 56
+    },
+    "noise_w_1": {
+      "losses": 50,
+      "rescues": 57
+    },
+    "noise_w_2": {
+      "losses": 44,
+      "rescues": 53
+    },
+    "shuffle_1": {
+      "losses": 62,
+      "rescues": 63
+    },
+    "shuffle_2": {
+      "losses": 75,
+      "rescues": 59
+    }
+  },
+  "starts_by_number_of_arms_lost": {
+    "demonstration_updates": [
+      2730,
+      181,
+      46,
+      30,
+      6,
+      1,
+      0
+    ],
+    "noise_fn": [
+      2717,
+      227,
+      41,
+      7,
+      2
+    ],
+    "lost_under_some_noise_fn_given_number_of_demonstration_losses": [
+      0.06336996336996337,
+      0.27624309392265195,
+      0.4782608695652174,
+      0.8333333333333334,
+      1.0,
+      1.0,
+      null
+    ]
+  }
+}
