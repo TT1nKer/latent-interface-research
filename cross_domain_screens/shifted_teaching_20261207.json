@@ -1,0 +1,51 @@
+{
+  "written": "2026-12-07, after the update-size run was scored and after an unregistered diagnostic on seeds 770000-770127 (shift_diagnose, summarised below). No arm below has been fitted or rolled out.",
+  "why": "Four registered runs found nothing in per-start flips that depends on the content of a one-demonstration update on starts the published actor already handles. Those runs leave open whether this update can teach anything at all. Here the starts are moved to where the actor fails for a systematic reason and a scripted teacher succeeds, so there is something to teach.",
+  "diagnostic_seen_before_registration": {
+    "seeds": "770000-770127, never used below",
+    "published_actor_success_of_128": {
+      "unshifted": 124,
+      "goal 0.20-0.30 m above rest": 125,
+      "0.25-0.35": 125,
+      "0.30-0.40": 125,
+      "goal x,y x1.5": 121,
+      "goal x,y x2": 100,
+      "cube x,y x1.5": 105,
+      "cube x,y x2": 87,
+      "cube and goal x,y x1.5": 99
+    },
+    "chosen": "cube and goal x,y x1.5: the published actor fails 29 of 128, both matched-noise actors from the earlier control also fail 14 of those 29, and the teacher succeeds and holds the goal on 123 of 128."
+  },
+  "shift": "Each start is sampled by PandaPickAndPlace-v1 as usual, then the lateral offsets of the cube and of the goal from the table centre are multiplied by 1.5 before the snapshot that every arm restores (shifted_teaching/shifted_world.py, key both_xy_1.5). Heights are unchanged.",
+  "demonstrations": "Seeds from 771000 upward, in order. A seed is eligible if, on its shifted start, the scripted teacher (panda_pick_place/pick_place_teacher.py, unchanged) ends inside the goal and holds it for the last five steps and the published actor fails. The first four eligible seeds are used, each replayed exactly before acceptance.",
+  "arms": {
+    "sizes": "S = 24, 96 and 384 Adam steps of the registered update: fresh Adam, learning rate 0.0001, mean squared error on deterministic actor actions, 40 transitions per step, sampling seed 202, one demonstration.",
+    "correct_S_1..4": "One update per demonstration.",
+    "shuffle_S_1..4": "The same demonstration with actions permuted in time by numpy RandomState(303+i).",
+    "noise_S_1..4": "Gaussian directions from torch seeds 4041..4044 with per-tensor norms set to the mean change of the four correct updates of size S, scaled by bisection so the RMS change of deterministic actions on the reference states equals the mean of the four correct updates within 1 percent.",
+    "reference_states": "States visited by the published actor on the shifted starts of seeds 772000-772127. Function size on unshifted starts of the same seeds is also recorded."
+  },
+  "test": "Seeds 773000-774023 (1024 starts), each run shifted and unshifted under the published actor, the 36 arms above and a second published run. 16 shards of 64 seeds, at most 8 running at once. 77824 episodes.",
+  "analysis": {
+    "unit": "Starts, bootstrap with 10000 draws, seed 20261210, percentile 95 percent intervals. Arms are held fixed, so intervals describe these four demonstrations, permutations and directions.",
+    "per_size_on_shifted_starts": {
+      "fixes": "For each arm, the number of starts the published actor fails that the arm solves. Group means over the four arms of a kind.",
+      "D_noise": "mean fixes of correct updates minus mean fixes of noise arms",
+      "D_shuffle": "mean fixes of correct updates minus mean fixes of shuffled updates",
+      "net": "mean over correct updates of (successes of the arm minus successes of the published actor)",
+      "flipfloor": "flipfloor.flip_report with the correct updates against the noise arms, and the shuffled updates against the noise arms."
+    },
+    "per_size_on_unshifted_starts": "The same quantities, to measure what teaching the shifted region costs where the actor already works.",
+    "minimum": "If the published actor fails fewer than 50 shifted starts the run is labelled insufficient_events."
+  },
+  "readings_fixed_in_advance": {
+    "teaches_beyond_floor": "At a size, the lower ends of the intervals for D_noise and for D_shuffle are both above 0.",
+    "fixes_without_content": "At a size, D_noise has its lower end above 0 and D_shuffle does not.",
+    "net_gain_shifted": "At a size, the lower end of the interval for net on shifted starts is above 0.",
+    "net_cost_unshifted": "At a size, the upper end of the interval for net on unshifted starts is below 0.",
+    "label": "positive_control_established if teaches_beyond_floor holds at one or more sizes; otherwise no_teaching_found."
+  },
+  "also_reported": "Every arm's fixes and losses on both panels, function sizes on both reference sets, demonstration fit, and whether each correct arm's fixes exceed the largest noise arm's.",
+  "use_of_result": "If positive_control_established holds, the same shifted panel is the place to ask the earlier question again: whether the starts an update breaks or fixes depend on its content, with an update known to carry content.",
+  "stop": "One run. No change to the shift, seeds, arms or readings after any outcome is seen."
+}
