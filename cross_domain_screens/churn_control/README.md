@@ -16,7 +16,7 @@ Function size is the root mean square change in the deterministic action over 13
 | `noise_w`, 2 | Same directions at the updates' own weight norm | 0.008 / 0.009–0.011 | 0.06–0.07% |
 | `shuffle`, 2 | The same update on a demonstration whose actions are permuted in time | 0.038, 0.066 / 0.050, 0.051 | 0.06–0.07% |
 
-A random direction needs five to ten times the weight change of a gradient step to move the actions equally far.
+A random direction needs five to eleven times the weight change of a gradient step to move the actions equally far.
 
 ## Pick-and-place, 3,072 starts
 

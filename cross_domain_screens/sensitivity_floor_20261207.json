@@ -1,0 +1,16 @@
+{
+  "written": "2026-12-07, after the no-demonstration control was scored and before any arm below was built or rolled out.",
+  "seen_before_registration": "Everything in churn_control/README.md. In particular, noise at roughly a tenth of the demonstration updates' function size (noise_w) still lost 44 to 50 pick-and-place starts and 13 PandaPush starts. No smaller perturbation and no change to any initial state has been tried.",
+  "question": "How small can a change be and still flip the starts that one-demonstration updates flip? Does a change to the scene alone, with the actor untouched, do the same?",
+  "arms": {
+    "noise_j_dK": "For j in 1, 2 and K in 16, 256, 4096: the direction of noise_fn_j with its coefficient c divided by K. The direction is regenerated from torch seed 4040+j and must reproduce the stored noise_fn_j weights exactly before use. Achieved function size on the stored reference states is recorded, not tuned.",
+    "nudge_D": "For D in 1e-6, 1e-5, 1e-4, 1e-3 metres: the unchanged published actor, with the cube moved by +D along x after the environment reset and before the first observation. Goal, robot and everything else are untouched. Orientation and velocity are reset to their initial values."
+  },
+  "test": "Every start of both sealed panels: published, six noise arms, four nudge arms, published again. The two published runs must match bit for bit and the published trajectory hash must equal the earlier panel's. Noise arms must share the initial physical state hash. Nudge arms must differ from it only in the cube's x coordinate, by D to within 1e-9 m. 36864 pick-and-place and 12288 PandaPush episodes.",
+  "definitions": "Eligible start, loss, rescue and pooled lift exactly as in churn_control_20261206.json. A family is the two arms sharing K, or one nudge arm. For a family F: rho_F = mean loss rate of F / mean loss rate of the six demonstration updates, and R_F = lift(F x demonstration) / lift(demonstration x demonstration).",
+  "reading_fixed_in_advance": "Per task and family. `inert`: every arm of the family has fewer than 10 losses. `reproduces`: not inert, rho_F at least 0.5 and the lower end of the 95 percent interval of R_F at least 0.5. `weaker`: otherwise. On PandaPush, where demonstration updates have 8 to 17 losses, the labels are reported but called descriptive.",
+  "uncertainty": "10000 bootstrap draws over starts, numpy RandomState(20261208), 95 percent percentile intervals.",
+  "also_reported": "Losses and rescues per arm, achieved function size, Jaccard overlap with demonstration updates, and the same quantities for the already measured noise_fn, noise_small and noise_w arms so the whole range of sizes can be read together.",
+  "scope": "Same two tasks, actors and simulator build. A nudge moves one body along one axis. Nothing here addresses hardware, where noise is never zero.",
+  "stop": "One run per task, no changes after any outcome is seen."
+}
