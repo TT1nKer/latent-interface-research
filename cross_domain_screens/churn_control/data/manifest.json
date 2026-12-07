@@ -6,5 +6,21 @@
   "control_push.zip": {
     "sha256": "ff2c4cd2c83152c1e94c5b33100d6ee47e11e7ec863e850718a0c4f3acd6221e",
     "bytes": 854742
+  },
+  "floor_pick_place.zip": {
+    "sha256": "a1ddcc6fe9b12d85250bf913c8543da35b3a71dfd1dcdcf1693f8b6f9129314b",
+    "bytes": 4017744
+  },
+  "floor_push.zip": {
+    "sha256": "3826baf55a6508a09a16cefbfbc6b4973a6c9fed939472d75ac604d7b5f725dd",
+    "bytes": 1048231
+  },
+  "arms_pick_place.csv": {
+    "sha256": "10269ea39e1b25a7806c7cacd74156ae7a6c68cccc50c838679307619a18d148",
+    "bytes": 187693
+  },
+  "arms_push.csv": {
+    "sha256": "6309784540088acb50450165e15411a410742bf6cfaa34751c26661c950080b2",
+    "bytes": 62765
   }
 }

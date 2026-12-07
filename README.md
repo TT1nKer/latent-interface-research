@@ -9,7 +9,13 @@ model, code, and data licences.
 
 ## Paired robot policy updates in simulation
 
-After a published PandaPush policy learned from one correct demonstration, one update lost eight previously solved starts and rescued seven failures. On an independent panel, two pilot updates identified 11 of 39 later losses within 23 flagged starts. Final distance selected two and an exploratory settling-time rule selected seven at the same budget of 23 starts. The data contain 9,856 complete episodes from 1,152 distinct test starts. [Robot experiments, data and code](cross_domain_screens/panda_push/README.md)
+Teaching a published manipulation policy with one correct demonstration makes some previously solved starts fail and some failed starts succeed. On pick-and-place those flips do not depend on the demonstration, and PandaPush shows the same pattern with too few events for its registered label. On 3,072 pick-and-place starts a one-demonstration update lost 55–72 solved starts and solved 54–68 of the 78 the original failed. Gaussian weight noise of matched function size lost 77–100 and solved 58–65, largely on the same starts. Moving the cube one micrometre with the policy untouched lost 38 and solved 40. [No-demonstration control and sensitivity floor](cross_domain_screens/churn_control/README.md)
+
+A registered test of whether trial updates can predict which starts will regress came out negative on pick-and-place. Two pilot updates found 53 of 207 later regressions, and ranking starts by how late the unchanged policy settled found 58 for a third of the simulation cost. [Pick-and-place panel](cross_domain_screens/panda_pick_place/README.md) · [Earlier PandaPush panel](cross_domain_screens/panda_push/README.md)
+
+`flipfloor` packages the comparison for any PyTorch policy: build perturbations matched to an update, then test whether the update's per-start flips exceed what those perturbations produce. [Library and command line](flipfloor/README.md)
+
+The data contain 34,432 complete episodes from the two panels and per-start outcomes for 27 arms on each.
 
 ## Transferring a marked action between demonstrations
 

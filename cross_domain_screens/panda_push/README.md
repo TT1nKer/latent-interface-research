@@ -1,5 +1,7 @@
 # What does one successful robot demonstration do to previously solved starts?
 
+**Later control, 2026-12-07.** Weight noise that contains no demonstration loses 15–17 solved starts on this panel, against 8–17 for the demonstration updates below, and overlaps them as much as they overlap each other. This panel has too few events for the registered label and the larger pick-and-place panel is the decisive one. The counts below are correct as measured, but they should not be read as effects of the demonstrations. [Control result](../churn_control/README.md)
+
 We ran the published TQC policy for PandaPush-v1, taught independent copies with one successful demonstration each, and replayed each copy in closed loop from identical robot, cube and goal states. Success means the cube is within 5 cm of its target at step 50. The geometric demonstrator ran in the same simulator and every accepted demonstration independently replayed exactly. The teacher and the pretrained actor are different controllers. [Released checkpoint](https://huggingface.co/sb3/tqc-PandaPush-v1/tree/f8752b455835270765c0f7b7d8a9d07d854b416e) · [Panda-Gym source](https://github.com/qgallouedec/panda-gym/tree/v1.1.1) · [Environment paper](https://arxiv.org/abs/2106.13687v2)
 
 ## Before and after on 128 held-out starts
