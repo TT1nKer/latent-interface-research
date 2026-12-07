@@ -28,3 +28,22 @@ def test_no_teaching_when_correct_is_like_noise():
     result = score(panels(False), draws=200)
     assert result["label"] == "no_teaching_found"
     assert not any(v["readings"]["teaches_beyond_floor"] for v in result["sizes"].values())
+
+
+def test_anchored_labels():
+    from analyze_anchored_teaching import SIZES, full
+    data = panels(True)
+    for panel, arms in data.items():
+        for steps in SIZES:
+            for kind in KINDS:
+                for i in range(1, 5):
+                    arms[f"{kind}_{steps}_{i}"] = arms[f"{kind}_384_{i}"]
+            arms[f"pooled_{steps}"] = arms["correct_384_1"]
+            arms[f"pooledshuffle_{steps}"] = arms["shuffle_384_1"]
+    assert full(data, draws=200)["label"] == "teaches_with_cost"     # synthetic arms lose 2% in range
+    plain = data["training_range"]
+    for name in plain:
+        plain[name] = plain["published"].copy()                       # an update that changes nothing in range
+    result = full(data, draws=200)
+    assert result["label"] == "anchored_update_teaches"
+    assert result["sizes"]["1536"]["shifted"]["pooled"]["pooled_1536"]["fixes"] > 0

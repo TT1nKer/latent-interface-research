@@ -1,0 +1,28 @@
+{
+  "written": "2026-12-08 (UTC), after shifted_teaching_20261207.json was run and scored (shifted_teaching/README.md). No arm below has been fitted or rolled out.",
+  "seen_before_registration": "Plain behaviour cloning on one shifted demonstration solved more shifted failures than matched noise and shuffled demonstrations only at 384 steps, and there lost 122 net shifted successes and 158.5 inside the training range, of 1024 each. Matched noise of the 24-step size solved 100-109 of the 245 shifted failures.",
+  "question": "Does an update that clones the demonstration while holding the actor to its own published actions elsewhere teach the shifted region without losing what the actor already does?",
+  "update": {
+    "rule": "Fresh Adam, learning rate 0.0001. Each step: 40 transitions from the demonstration(s), drawn as in the registered update with sampling seed 202 (split evenly over demonstrations when pooled), and 40 anchor states drawn uniformly by numpy RandomState(203). Loss: mean squared error between deterministic actions and demonstrated actions, plus mean squared error between deterministic actions and the published actor's deterministic actions on the anchor states, equal weight.",
+    "anchor_states": "Every state the published actor visits on seeds 772000-772127, shifted and unshifted.",
+    "function_size_states": "States the published actor visits on the shifted starts of seeds 772128-772255, used for matching noise. The same seeds unshifted are recorded as a second size.",
+    "sizes": "384 and 1536 steps."
+  },
+  "arms_per_size": {
+    "correct_S_1..4": "The four demonstrations of shifted_teaching_20261207 (seeds 771000, 771005, 771008, 771015), one per update.",
+    "shuffle_S_1..4": "The same with actions permuted in time by numpy RandomState(303+i).",
+    "noise_S_1..4": "Gaussian directions from torch seeds 4041-4044, per-tensor norms set to the mean change of the four correct updates of that size, scaled by bisection to their mean function size within 1 percent.",
+    "pooled_S": "One anchored update on all four demonstrations, 10 transitions from each per step.",
+    "pooledshuffle_S": "The same on the four shuffled demonstrations."
+  },
+  "test": "Seeds 773000-774023, shifted and unshifted, under the published actor, the 28 arms and a second published run. The published trajectory on every start must equal the one recorded in the earlier run. 16 shards of 64 seeds, at most 8 at once. 61440 episodes.",
+  "analysis": "analyze_shifted_teaching.score with sizes 384 and 1536, unchanged: fixes, losses, D_noise, D_shuffle, net and flipfloor reports on both panels, bootstrap 10000 draws seed 20261210. For the pooled arms: fixes, losses, net and pooled minus pooledshuffle net with the same bootstrap.",
+  "readings_fixed_in_advance": {
+    "teaches_beyond_floor, net_gain_shifted, net_cost_unshifted": "As in shifted_teaching_20261207.json.",
+    "teaches_without_cost": "At a size, teaches_beyond_floor and net_gain_shifted hold and net_cost_unshifted does not.",
+    "label": "anchored_update_teaches if teaches_without_cost holds at one or more sizes; else teaches_with_cost if teaches_beyond_floor holds at one or more sizes; else no_teaching_found; insufficient_events if the published actor fails fewer than 50 shifted starts."
+  },
+  "pooled_reading": "Descriptive, no label: whether pooled minus pooledshuffle net on shifted starts has its lower end above 0.",
+  "next_if_anchored_update_teaches": "Ask on these arms whether the starts an update breaks or fixes depend on its content, using flipfloor against the matched noise and the shuffled updates.",
+  "stop": "One run. No change to the rule, weights, seeds, sizes or readings after any outcome is seen."
+}
