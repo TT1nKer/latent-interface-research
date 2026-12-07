@@ -16,11 +16,19 @@
     "bytes": 1048231
   },
   "arms_pick_place.csv": {
-    "sha256": "10269ea39e1b25a7806c7cacd74156ae7a6c68cccc50c838679307619a18d148",
-    "bytes": 187693
+    "sha256": "27d3d5b99d6510494d621a8928dede0097f17477974f3b9b41943754eaf8b8f8",
+    "bytes": 286197
   },
   "arms_push.csv": {
-    "sha256": "6309784540088acb50450165e15411a410742bf6cfaa34751c26661c950080b2",
-    "bytes": 62765
+    "sha256": "34c743aaed57040cc5c2742bb610bb5cfee0508f1fc8f31420f8d773b9816c0c",
+    "bytes": 95733
+  },
+  "size_pick_place.zip": {
+    "sha256": "a364c52698741ba6b21845bd9c68de30fc1335614fff7107730a663b01a5e1a2",
+    "bytes": 5142753
+  },
+  "size_push.zip": {
+    "sha256": "040d38fa1bf1d9b6b116ace8a007e947c491d4786cb7ef8878fe440a329aee20",
+    "bytes": 1275376
   }
 }

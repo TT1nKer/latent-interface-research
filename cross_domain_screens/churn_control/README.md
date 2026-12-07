@@ -62,15 +62,54 @@ On PandaPush the counts are too small for most readings. Noise ÷ 16 loses 9 and
 
 Success at step 50 is therefore not a stable property of a start and a policy for a few percent of starts in these benchmarks. On pick-and-place 464 of the 2,994 solved starts fail under at least one of the 18 arms that contain no demonstration.
 
+## Does the demonstration show at larger updates?
+
+A third registered run made the update 4 and 16 times longer, 96 and 384 Adam steps, and planted an effect to look for: the same update on a demonstration whose actions are shuffled in time. Each size has two correct updates, two shuffled ones and four noise arms matched in function size to the correct updates of that size. The fitting loop had to reproduce the stored 24-step weights bit for bit before it was used at other sizes. The registration stated in advance that a larger loss count alone cannot separate wrong content from larger size, and that only losses on different starts can. [Registered design](../update_size_20261207.json) · [Pick-and-place analysis](size_pick_place.json) · [Push analysis](size_push.json)
+
+| Pick-and-place, of 2,994 solved | Action change of the correct updates | Correct demonstration loses | Shuffled demonstration loses | Matched noise loses | Original failures solved, of 78: correct / shuffled / noise |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 24 steps | 0.058, 0.075 | 70, 65 | 62, 75 | 83, 78, 100, 77 | 61, 62 / 63, 59 / 58–65 |
+| 96 steps | 0.197, 0.248 | 523, 93 | 141, 133 | 221, 231, 430, 170 | 64, 66 / 61, 62 / 59–65 |
+| 384 steps | 0.286, 0.322 | 1,912, 262 | 2,000, 610 | 609, 512, 1,159, 378 | 49, 72 / 46, 60 / 53–55 |
+
+| PandaPush, of 1,014 solved | Action change of the correct updates | Correct demonstration loses | Shuffled demonstration loses | Matched noise loses | Original failures solved, of 10: correct / shuffled / noise |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 24 steps | 0.060, 0.057 | 8, 11 | 15, 14 | 17, 17, 16, 15 | 7, 8 / 8, 6 / 6–9 |
+| 96 steps | 0.156, 0.184 | 32, 44 | 56, 22 | 229, 85, 74, 90 | 9, 8 / 6, 9 / 5–9 |
+| 384 steps | 0.331, 0.320 | 402, 349 | 213, 239 | 712, 877, 313, 325 | 7, 5 / 5, 6 / 0–7 |
+
+The registered readings, with start-level bootstrap intervals:
+
+| Task and size | Planted effect detected | Shuffled minus correct, mean losses | Correct exceeds the floor |
+| --- | --- | ---: | --- |
+| Pick-and-place, 96 | no. Shuffled updates lose 126 fewer than the noise (−147.5 to −105.0), lift ratio 1.08 (0.91–1.28) | −171.0 (−198.5 to −144.0) | yes, +45.0 (18.8 to 71.5) |
+| Pick-and-place, 384 | yes, by count only: +640.5 (603.0 to 677.2), lift ratio 1.01 (0.97–1.07) | +218.0 (187.0 to 249.0) | yes, +422.5 (387.0 to 458.2) |
+| PandaPush, 96 | no. −80.5 (−92.5 to −68.8), lift ratio 1.89 (1.54–2.32) | +1.0 (−10.5 to 12.5) | no |
+| PandaPush, 384 | no. −330.8 (−352.8 to −309.0), lift ratio 1.06 (1.03–1.10) | −149.5 (−178.5 to −120.5) | no |
+
+The planted effect was found in one of four comparisons, and there only through the count, which the registration said does not separate content from size. One of the two shuffled updates in that comparison is also larger in function size than either correct one (0.417 against 0.286 and 0.322). The location criterion never fired: at every size the shuffled updates, the correct updates and the noise lose the same starts more often than chance, never different ones. The sign of shuffled minus correct is negative on pick-and-place at 96 steps, positive at 384, and negative on PandaPush at 384. The registered `content_matters` reading is true once, and the registered `no_power_shown` reading, defined on pick-and-place, is not triggered because of that one detection. Read together, this run does not show that the comparison can tell a correct demonstration from a shuffled one by which starts fail or how many.
+
+What it shows instead was not among the registered readings and is descriptive.
+
+**A longer update on one correct demonstration breaks the policy.** At 384 steps the two correct pick-and-place updates solve 1,131 and 2,804 of 3,072 starts where the published actor solves 2,994. On PandaPush they solve 619 and 670 of 1,024 against 1,014. Over the same range the update does learn the demonstration: the mean squared error between the actor and the teacher on the demonstrated trajectory falls from 0.46 and 0.25 to 0.019 and 0.067 on pick-and-place and from 0.32 and 0.39 to 0.018 and 0.014 on push, while the shuffled updates stay at 0.19–0.41 and 0.11–0.14. The demonstration's content is visible in the fit and absent from the pattern of failures.
+
+**Original failures are solved no more often.** Between 46 and 72 of the 78 pick-and-place failures are solved under every arm at both larger sizes. At 24 steps the demonstration updates solved 54–68, and a one-micrometre nudge with the actor untouched solved 40.
+
+**Arms of one kind differ by multiples.** Two correct demonstrations at 96 steps lose 523 and 93 starts. Four noise directions of identical function size lose 170 to 430. The intervals above resample starts and treat the arms as fixed, so they describe these two demonstrations, these two permutations and these four directions. They say little about another demonstration. The action change on reference states, which was used to match sizes, does not predict the damage.
+
+A plausible reason for the damage, not tested here, is that the scripted teacher and the published actor solve the task with different motions. Their actions already differ by 0.25–0.46 in mean squared error on the teacher's own trajectory, so cloning one trajectory more closely moves the actor toward a different controller on 50 states and leaves it unconstrained elsewhere.
+
 ## What this changes
 
 A count of starts that a one-demonstration update breaks or fixes is, on these two tasks, mostly a count of starts that sit close to the success boundary. A few percent of starts flip under almost any small change to the actor, in both directions, and net success barely moves. Attributing a paired flip to the content of an update needs a matched perturbation that lacks that content. Predicting which starts will regress is then the problem of finding fragile starts, which is why a free signal from the unchanged rollout did as well as trial updates.
 
-This covers one pretrained actor per task, one scripted teacher family, one update size, Gaussian noise with layer norms matched to the updates and a nudge of one body along one axis, all in one PyBullet build. It says nothing yet about human demonstrations, larger updates or hardware, where noise is never zero. [A reusable version of this comparison](../../flipfloor/README.md)
+At no size tested did the starts that fail after a one-demonstration update depend on what the demonstration contained. Small updates flip the fragile few percent, as any small change does. Larger ones break the policy, as noise of that size does. An update method that keeps the old behaviour on other states, for example by distilling the old actor while cloning the new demonstration, was not tested. Whatever it does, a few percent of starts flip under a one-micrometre change of the scene, so paired flips of that order are not evidence about the method.
+
+This covers one pretrained actor per task, one scripted teacher family, plain behaviour cloning at three update sizes with two demonstrations each beyond the first size, Gaussian noise with layer norms matched to the updates and a nudge of one body along one axis, all in one PyBullet build. It says nothing yet about human demonstrations, other update rules or hardware, where noise is never zero. [A reusable version of this comparison](../../flipfloor/README.md)
 
 ## Data and reproduction
 
-The archives hold the fit receipts, shard reports and one record per start and arm with success, distances and trajectory hashes, for the control and for the shrinking-noise and nudge run. `arms_pick_place.csv` and `arms_push.csv` give the 0/1 success of all 27 arms per start. Complete trajectories of the new arms are kept on the cluster and are not in the repository. The earlier panels' archives supply the demonstration arms and the unchanged trajectories used for settling time. [Sizes and SHA-256 hashes](data/manifest.json) · [Arm construction and rollout](churn_control.py) · [Scoring](analyze_churn_control.py)
+The archives hold the fit receipts, shard reports and one record per start and arm with success, distances and trajectory hashes, for the control, the shrinking-noise and nudge run, and the update-size run. `arms_pick_place.csv` and `arms_push.csv` give the 0/1 success of all 43 arms per start. Complete trajectories of the new arms are kept on the cluster and are not in the repository. The earlier panels' archives supply the demonstration arms and the unchanged trajectories used for settling time. [Sizes and SHA-256 hashes](data/manifest.json) · [Arm construction and rollout](churn_control.py) · [Scoring](analyze_churn_control.py) · [Larger updates](update_size.py) · [Their scoring](analyze_update_size.py)
 
 ```sh
 mkdir -p panels control
@@ -85,9 +124,15 @@ for z in data/floor_*.zip; do python -m zipfile -e "$z" floor; done
 python analyze_sensitivity_floor.py pick_place panels/pick_place/eval control/pick_place/eval floor/pick_place/eval floor/pick_place/fit/fit.json --out floor/pick_place.json
 python analyze_sensitivity_floor.py push panels/fragility/eval control/push/eval floor/push/eval floor/push/fit/fit.json --out floor/push.json
 cmp floor_pick_place.json floor/pick_place.json
-cmp floor_push.json floor/push.json
+cmp floor_push.json floor/push.jsonmkdir -p size
+for z in data/size_*.zip; do python -m zipfile -e "$z" size; done
+python analyze_update_size.py data/arms_pick_place.csv --fit control/pick_place/fit/fit.json size/pick_place/fit/fit.json --out size/pick_place.json
+python analyze_update_size.py data/arms_push.csv --fit control/push/fit/fit.json size/push/fit/fit.json --out size/push.json
+cmp size_pick_place.json size/pick_place.json
+cmp size_push.json size/push.json
 ```
 
 ```sh
 python -m unittest -q test_churn_control
+python -m pytest -q test_update_size.py
 ```

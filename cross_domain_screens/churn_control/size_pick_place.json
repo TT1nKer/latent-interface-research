@@ -1,0 +1,475 @@
+{
+  "starts": 3072,
+  "baseline_solved": 2994,
+  "sizes": {
+    "24": {
+      "correct": {
+        "starts": 3072,
+        "baseline_solved": 2994,
+        "baseline_failed": 78,
+        "update_losses": [
+          70,
+          65
+        ],
+        "update_fixes": [
+          61,
+          62
+        ],
+        "floor_losses": [
+          83,
+          78,
+          100,
+          77
+        ],
+        "floor_fixes": [
+          61,
+          65,
+          58,
+          60
+        ],
+        "loss_ratio": 0.7988165680473372,
+        "loss_ratio_95": [
+          0.6628242074927954,
+          0.9476592498410681
+        ],
+        "fix_ratio": 1.0081967213114753,
+        "fix_ratio_95": [
+          0.9219316333643123,
+          1.0978260869565217
+        ],
+        "excess_losses": -17.0,
+        "excess_losses_95": [
+          -29.75,
+          -4.25
+        ],
+        "net_change_update": [
+          -9,
+          -3
+        ],
+        "net_change_floor": [
+          -22,
+          -13,
+          -42,
+          -17
+        ],
+        "lift_update_floor": 7.283234714003945,
+        "lift_floor_floor": 5.192191418059103,
+        "lift_update_update": 9.212307692307693,
+        "location_ratio": 1.4027284681130836,
+        "location_ratio_95": [
+          1.0872727114535543,
+          1.8057872708515819
+        ],
+        "losses_on_starts_no_floor_arm_breaks": [
+          35,
+          32
+        ],
+        "fragile_starts": 277,
+        "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+        "notes": [],
+        "more_losses_than_floor": false,
+        "losses_elsewhere": false
+      },
+      "shuffle": {
+        "starts": 3072,
+        "baseline_solved": 2994,
+        "baseline_failed": 78,
+        "update_losses": [
+          62,
+          75
+        ],
+        "update_fixes": [
+          63,
+          59
+        ],
+        "floor_losses": [
+          83,
+          78,
+          100,
+          77
+        ],
+        "floor_fixes": [
+          61,
+          65,
+          58,
+          60
+        ],
+        "loss_ratio": 0.8106508875739645,
+        "loss_ratio_95": [
+          0.6721708426253881,
+          0.9620271616784146
+        ],
+        "fix_ratio": 1.0,
+        "fix_ratio_95": [
+          0.8949771689497716,
+          1.1043510707332902
+        ],
+        "excess_losses": -16.0,
+        "excess_losses_95": [
+          -29.006249999999994,
+          -3.0
+        ],
+        "net_change_update": [
+          1,
+          -16
+        ],
+        "net_change_floor": [
+          -22,
+          -13,
+          -42,
+          -17
+        ],
+        "lift_update_floor": 6.8536258800155485,
+        "lift_floor_floor": 5.192191418059103,
+        "lift_update_update": 7.726451612903225,
+        "location_ratio": 1.3199871361016786,
+        "location_ratio_95": [
+          1.051970450334544,
+          1.6487391200320276
+        ],
+        "losses_on_starts_no_floor_arm_breaks": [
+          27,
+          46
+        ],
+        "fragile_starts": 277,
+        "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+        "notes": [],
+        "more_losses_than_floor": false,
+        "losses_elsewhere": false
+      },
+      "shuffle_minus_correct_losses": 1.0,
+      "shuffle_minus_correct_losses_95": [
+        -13.5,
+        15.0
+      ],
+      "readings": {
+        "detects_planted_effect": false,
+        "content_matters": false,
+        "correct_exceeds_floor": false
+      },
+      "function_size": {
+        "target_1": 0.057777296751737595,
+        "target_2": 0.07457179576158524,
+        "shuffle_1": 0.03841007500886917,
+        "shuffle_2": 0.06569389998912811,
+        "noise_fn_1": 0.08138436079025269,
+        "noise_fn_2": 0.08138435333967209,
+        "noise_fn_3": 0.08138435333967209,
+        "noise_fn_4": 0.0813843384385109
+      }
+    },
+    "96": {
+      "correct": {
+        "starts": 3072,
+        "baseline_solved": 2994,
+        "baseline_failed": 78,
+        "update_losses": [
+          523,
+          93
+        ],
+        "update_fixes": [
+          64,
+          66
+        ],
+        "floor_losses": [
+          221,
+          231,
+          430,
+          170
+        ],
+        "floor_fixes": [
+          65,
+          59,
+          59,
+          62
+        ],
+        "loss_ratio": 1.1711026615969582,
+        "loss_ratio_95": [
+          1.0689321643164997,
+          1.2821037020457668
+        ],
+        "fix_ratio": 1.0612244897959184,
+        "fix_ratio_95": [
+          0.9769576391350585,
+          1.1496101030849404
+        ],
+        "excess_losses": 45.0,
+        "excess_losses_95": [
+          18.75,
+          71.5
+        ],
+        "net_change_update": [
+          -459,
+          -27
+        ],
+        "net_change_floor": [
+          -156,
+          -172,
+          -371,
+          -108
+        ],
+        "lift_update_floor": 1.279779393610192,
+        "lift_floor_floor": 1.7493670181686651,
+        "lift_update_update": 0.8617775858878677,
+        "location_ratio": 0.7315671213179361,
+        "location_ratio_95": [
+          0.6250710894230054,
+          0.8537176595692241
+        ],
+        "losses_on_starts_no_floor_arm_breaks": [
+          378,
+          41
+        ],
+        "fragile_starts": 849,
+        "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+        "notes": [],
+        "more_losses_than_floor": true,
+        "losses_elsewhere": false
+      },
+      "shuffle": {
+        "starts": 3072,
+        "baseline_solved": 2994,
+        "baseline_failed": 78,
+        "update_losses": [
+          141,
+          133
+        ],
+        "update_fixes": [
+          61,
+          62
+        ],
+        "floor_losses": [
+          221,
+          231,
+          430,
+          170
+        ],
+        "floor_fixes": [
+          65,
+          59,
+          59,
+          62
+        ],
+        "loss_ratio": 0.5209125475285171,
+        "loss_ratio_95": [
+          0.45698270666524576,
+          0.5883495624838267
+        ],
+        "fix_ratio": 1.0040816326530613,
+        "fix_ratio_95": [
+          0.9147925727291164,
+          1.0934613968049354
+        ],
+        "excess_losses": -126.0,
+        "excess_losses_95": [
+          -147.5,
+          -104.99375000000009
+        ],
+        "net_change_update": [
+          -80,
+          -71
+        ],
+        "net_change_floor": [
+          -156,
+          -172,
+          -371,
+          -108
+        ],
+        "lift_update_floor": 1.8904138103299937,
+        "lift_floor_floor": 1.7493670181686651,
+        "lift_update_update": 2.394816829307311,
+        "location_ratio": 1.0806273301693914,
+        "location_ratio_95": [
+          0.905770925535056,
+          1.2805750912401062
+        ],
+        "losses_on_starts_no_floor_arm_breaks": [
+          69,
+          73
+        ],
+        "fragile_starts": 849,
+        "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+        "notes": [],
+        "more_losses_than_floor": false,
+        "losses_elsewhere": false
+      },
+      "shuffle_minus_correct_losses": -171.0,
+      "shuffle_minus_correct_losses_95": [
+        -198.5,
+        -144.0
+      ],
+      "readings": {
+        "detects_planted_effect": false,
+        "content_matters": false,
+        "correct_exceeds_floor": true
+      },
+      "function_size": {
+        "correct_96_1": 0.19730225205421448,
+        "correct_96_2": 0.24841874837875366,
+        "shuffle_96_1": 0.1133606880903244,
+        "shuffle_96_2": 0.2389085441827774,
+        "noise_96_1": 0.22286050021648407,
+        "noise_96_2": 0.22286050021648407,
+        "noise_96_3": 0.22286048531532288,
+        "noise_96_4": 0.22286050021648407
+      }
+    },
+    "384": {
+      "correct": {
+        "starts": 3072,
+        "baseline_solved": 2994,
+        "baseline_failed": 78,
+        "update_losses": [
+          1912,
+          262
+        ],
+        "update_fixes": [
+          49,
+          72
+        ],
+        "floor_losses": [
+          609,
+          512,
+          1159,
+          378
+        ],
+        "floor_fixes": [
+          55,
+          54,
+          53,
+          54
+        ],
+        "loss_ratio": 1.63581640331076,
+        "loss_ratio_95": [
+          1.5700162962700013,
+          1.705355926801974
+        ],
+        "fix_ratio": 1.1203703703703705,
+        "fix_ratio_95": [
+          1.027266584766585,
+          1.221556886227545
+        ],
+        "excess_losses": 422.5,
+        "excess_losses_95": [
+          387.0,
+          458.25
+        ],
+        "net_change_update": [
+          -1863,
+          -190
+        ],
+        "net_change_floor": [
+          -554,
+          -458,
+          -1106,
+          -324
+        ],
+        "lift_update_floor": 1.1258927069553786,
+        "lift_floor_floor": 1.1538262767364622,
+        "lift_update_update": 1.1594828962918011,
+        "location_ratio": 0.9757904891366382,
+        "location_ratio_95": [
+          0.9278364832245041,
+          1.0275901856929182
+        ],
+        "losses_on_starts_no_floor_arm_breaks": [
+          597,
+          88
+        ],
+        "fragile_starts": 1853,
+        "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+        "notes": [],
+        "more_losses_than_floor": true,
+        "losses_elsewhere": false
+      },
+      "shuffle": {
+        "starts": 3072,
+        "baseline_solved": 2994,
+        "baseline_failed": 78,
+        "update_losses": [
+          2000,
+          610
+        ],
+        "update_fixes": [
+          46,
+          60
+        ],
+        "floor_losses": [
+          609,
+          512,
+          1159,
+          378
+        ],
+        "floor_fixes": [
+          55,
+          54,
+          53,
+          54
+        ],
+        "loss_ratio": 1.963882618510158,
+        "loss_ratio_95": [
+          1.888767639416879,
+          2.0422915425277983
+        ],
+        "fix_ratio": 0.9814814814814815,
+        "fix_ratio_95": [
+          0.8469280968201235,
+          1.1256281407035176
+        ],
+        "excess_losses": 640.5,
+        "excess_losses_95": [
+          603.0,
+          677.25
+        ],
+        "net_change_update": [
+          -1954,
+          -550
+        ],
+        "net_change_floor": [
+          -554,
+          -458,
+          -1106,
+          -324
+        ],
+        "lift_update_floor": 1.1708630635773158,
+        "lift_floor_floor": 1.1538262767364622,
+        "lift_update_update": 1.1436098360655738,
+        "location_ratio": 1.0147654696242847,
+        "location_ratio_95": [
+          0.9684525565690986,
+          1.0653764319058627
+        ],
+        "losses_on_starts_no_floor_arm_breaks": [
+          628,
+          164
+        ],
+        "fragile_starts": 1853,
+        "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+        "notes": [],
+        "more_losses_than_floor": true,
+        "losses_elsewhere": false
+      },
+      "shuffle_minus_correct_losses": 218.0,
+      "shuffle_minus_correct_losses_95": [
+        187.0,
+        249.0
+      ],
+      "readings": {
+        "detects_planted_effect": true,
+        "content_matters": true,
+        "correct_exceeds_floor": true
+      },
+      "function_size": {
+        "correct_384_1": 0.28551357984542847,
+        "correct_384_2": 0.32156893610954285,
+        "shuffle_384_1": 0.2782006859779358,
+        "shuffle_384_2": 0.4166804254055023,
+        "noise_384_1": 0.30354127287864685,
+        "noise_384_2": 0.3035412132740021,
+        "noise_384_3": 0.30354124307632446,
+        "noise_384_4": 0.30354124307632446
+      }
+    }
+  },
+  "no_power_shown": false
+}

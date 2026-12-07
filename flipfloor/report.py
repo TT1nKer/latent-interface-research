@@ -41,6 +41,10 @@ class FlipReport:
     fragile_starts: int
     verdict: str
     notes: list = field(default_factory=list)
+    agreement_update: list = field(default_factory=list)
+    agreement_floor: list = field(default_factory=list)
+    update_against_floor_range: list = field(default_factory=list)
+    cautions: list = field(default_factory=list)
 
     def to_dict(self):
         return asdict(self)
@@ -48,6 +52,9 @@ class FlipReport:
     def __str__(self):
         def rng(values):
             return f"{min(values)} to {max(values)}" if len(set(values)) > 1 else f"{values[0]}"
+
+        def spread(values):
+            return f"{min(values):.2f} to {max(values):.2f}" if len(values) > 1 else f"{values[0]:.2f}"
 
         def interval(pair):
             return "n/a" if any(v != v for v in pair) else f"{pair[0]:.2f} to {pair[1]:.2f}"
@@ -65,9 +72,11 @@ class FlipReport:
             f", ratio {self.location_ratio:.2f} (95% {interval(self.location_ratio_95)})",
             f"  update losses on starts no floor arm breaks: {rng(self.losses_on_starts_no_floor_arm_breaks)}"
             f"  (fragile starts: {self.fragile_starts})",
+            f"  agreement with the baseline beyond chance: update {spread(self.agreement_update)},"
+            f" floor {spread(self.agreement_floor)}",
             f"  verdict: {self.verdict}",
         ]
-        return "\n".join(lines + [f"  note: {n}" for n in self.notes])
+        return "\n".join(lines + [f"  note: {n}" for n in self.notes] + [f"  caution: {c}" for c in self.cautions])
 
 
 def flip_report(baseline, update, floor, draws=10000, seed=0):
@@ -144,7 +153,26 @@ def flip_report(baseline, update, floor, draws=10000, seed=0):
         verdict = "below the floor: the update loses fewer starts than content-free perturbations do"
     else:
         verdict = "indistinguishable from the floor: these flips do not need the update's content to explain them"
+    def kappa(arm):
+        # Cohen's kappa between an arm's outcomes and the baseline's on the same starts. 1 means the
+        # start decides the outcome, 0 means identical starts agree no more than unrelated ones would.
+        p, q = ok.mean(), arm.mean()
+        chance = p * q + (1 - p) * (1 - q)
+        return float(((ok == arm).mean() - chance) / (1 - chance)) if chance < 1 else float("nan")
+
+    low, high = losses[fi].min(), losses[fi].max()
+    placement = ["below" if losses[i] < low else "above" if losses[i] > high else "within" for i in ui]
+    cautions = []
+    if low and high / low > 2 or (not low and high):
+        cautions.append(f"floor arms lose between {low} and {high} starts: the intervals resample starts with "
+                        "the arms held fixed, so they understate what another floor draw would give")
+    if more and "above" not in placement:
+        cautions.append("the mean exceeds the floor's mean, but no update arm loses more than the worst floor arm")
+    elif more and len(set(placement)) > 1:
+        cautions.append("update arms fall on different sides of the floor's range")
     return FlipReport(
+        agreement_update=[kappa(upd[:, i]) for i in range(u)], agreement_floor=[kappa(flo[:, j]) for j in range(m)],
+        update_against_floor_range=placement, cautions=cautions,
         starts=n_starts, baseline_solved=int(ok.sum()), baseline_failed=int((~ok).sum()),
         update_losses=losses[ui].tolist(), update_fixes=fixes[ui].tolist(),
         floor_losses=losses[fi].tolist(), floor_fixes=fixes[fi].tolist(),

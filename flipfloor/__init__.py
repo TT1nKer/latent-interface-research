@@ -6,7 +6,7 @@ on the same paired starts, before attributing regressions or fixes to the update
 from .report import FlipReport, flip_report, pooled_lift
 
 __all__ = ["FlipReport", "flip_report", "pooled_lift", "matched_noise", "function_size"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 
 def __getattr__(name):

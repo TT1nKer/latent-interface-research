@@ -51,6 +51,22 @@ class Report(unittest.TestCase):
             flip_report(baseline, updated, floor[:, :1])
         self.assertIn("verdict", str(report))
 
+    def test_agreement_is_one_for_an_identical_arm_and_low_for_a_reshuffle(self):
+        baseline, _, floor = panel()
+        report = flip_report(baseline, baseline, floor, draws=50)
+        self.assertEqual(report.agreement_update, [1.0])
+        # A fifth of the starts fail with probability 0.3 in each arm: kappa = 1 - 0.2 * 0.3 * 0.7 / (0.06 * 0.94).
+        self.assertTrue(all(abs(k - 0.255) < 0.06 for k in report.agreement_floor))
+
+    def test_uneven_floor_arms_are_flagged(self):
+        baseline, updated, floor = panel(update="more")
+        rng = np.random.RandomState(1)
+        floor[:, 0] &= rng.random_sample(len(baseline)) > 0.5                  # one direction far more damaging
+        report = flip_report(baseline, updated, floor, draws=50)
+        self.assertTrue(any("floor arms lose between" in c for c in report.cautions))
+        self.assertEqual(report.update_against_floor_range, ["within"])
+        self.assertIn("caution", str(report))
+
 
 if __name__ == "__main__":
     unittest.main()

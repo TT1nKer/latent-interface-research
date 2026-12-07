@@ -21,6 +21,7 @@ python -m flipfloor cross_domain_screens/churn_control/data/arms_pick_place.csv 
   losses beyond the floor: -14.5 per update arm  (95% -31.25 to 2.50)
   same starts? lift update-floor 7.1, floor-floor 5.2, ratio 1.36 (95% 1.00 to 1.82)
   update losses on starts no floor arm breaks: 35  (fragile starts: 277)
+  agreement with the baseline beyond chance: update 0.18, floor 0.13 to 0.19
   verdict: indistinguishable from the floor: these flips do not need the update's content to explain them
 ```
 
@@ -50,8 +51,14 @@ Roll out the baseline, the update and each floor copy from identical starts, rec
 | losses beyond the floor | The same comparison as a difference in starts |
 | lift | How much more often two arms lose the same start than unrelated sets of those sizes would. The ratio compares update-with-floor against floor-with-floor |
 | update losses on starts no floor arm breaks | Losses that the floor arms you ran do not account for. With few floor arms this overstates the update's share |
+| agreement with the baseline beyond chance | Cohen's kappa between an arm's outcomes and the baseline's on identical starts. 1 means the start decides the outcome. Near 0 means running the same starts tells you little more than running fresh ones, so pairing buys little |
+| caution | Printed when floor arms differ from each other by more than a factor of two in losses, or when update arms sit on different sides of the floor's range. The intervals resample starts and hold the arms fixed |
 
 The verdict attributes flips to the update only when it loses more starts than the floor, or loses them in different places (upper end of the lift ratio below 0.5). A larger count on the same fragile starts is reported separately, because a bigger perturbation of any kind produces it.
+
+## What larger updates showed
+
+The same comparison was run with updates 4 and 16 times longer and with a shuffled demonstration planted as an effect to find. It found the planted effect in one of four comparisons and only by count. Noise directions of identical function size lost between 170 and 430 pick-and-place starts, and two correct demonstrations lost 93 and 523, so a difference between an update and the mean of a few floor arms can be smaller than the spread among the floor arms themselves. The report now prints each update arm's place against the floor's range and a caution when that spread is large. On that data agreement with the baseline beyond chance is 0.00–0.11 for every arm. [Results](../cross_domain_screens/churn_control/README.md#does-the-demonstration-show-at-larger-updates)
 
 ## Limits
 
