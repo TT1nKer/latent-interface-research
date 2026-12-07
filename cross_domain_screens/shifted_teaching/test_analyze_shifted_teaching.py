@@ -47,3 +47,21 @@ def test_anchored_labels():
     result = full(data, draws=200)
     assert result["label"] == "anchored_update_teaches"
     assert result["sizes"]["1536"]["shifted"]["pooled"]["pooled_1536"]["fixes"] > 0
+
+
+def test_many_demonstration_labels():
+    from analyze_many_demonstrations import SETS, names, score
+    rng = np.random.RandomState(3)
+    n = 800
+    data = {}
+    for panel, fail in (("shifted", 0.3), ("training_range", 0.03)):
+        ok = rng.uniform(size=n) > fail
+        arms = {"published": ok}
+        for label in SETS:
+            for kind, group in names(label).items():
+                for name in group:
+                    teach = kind == "correct" and panel == "shifted"
+                    arms[name] = ok.copy() if panel == "training_range" else np.where(
+                        ok, True, rng.uniform(size=n) < (0.6 if teach else 0.1))
+        data[panel] = arms
+    assert score(data, draws=200)["label"] == "many_demonstrations_teach"

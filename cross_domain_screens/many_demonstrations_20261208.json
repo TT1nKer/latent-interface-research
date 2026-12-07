@@ -1,0 +1,23 @@
+{
+  "written": "2026-12-08 (UTC), after anchored_teaching_20261208.json was run and scored. No arm below has been fitted or rolled out.",
+  "seen_before_registration": "With up to four shifted demonstrations, anchored cloning solved no more shifted failures than matched noise (1536 steps: +9.25, interval 0.0 to 18.75) and lost fewer successes than noise. Plain cloning taught only while destroying more than it added.",
+  "question": "Can anchored cloning on many demonstrations from the shifted region teach the published actor that region, beyond matched noise and shuffled demonstrations, without losing what it does inside its training range? If not, no positive control for per-start content exists for this actor and teacher.",
+  "demonstrations": "Seeds from 775000 upward, in order, at most 2000 seeds. A seed is eligible if, on its shifted start (both_xy_1.5), the scripted teacher ends inside the goal and holds it for the last five steps and the published actor fails. The first 128 eligible seeds are kept: the first 64 form set A and the next 64 set B. The 16-demonstration sets are the first 16 of A and of B.",
+  "update": "As in anchored_teaching_20261208.json (same anchor states from seeds 772000-772127 and function-size states from 772128-772255), with all demonstrations of a set concatenated into one transition table so each step draws 40 demonstrated transitions uniformly over the set, and 3072 steps.",
+  "arms_per_set_size": {
+    "correct_N_A, correct_N_B": "The two disjoint demonstration sets of size N, N = 16 and 64.",
+    "shuffle_N_A, shuffle_N_B": "The same sets, each demonstration's actions permuted in time by numpy RandomState(303+k), k its index among the 128.",
+    "noise_N_1..4": "Gaussian directions from torch seeds 4041-4044, per-tensor norms set to the mean change of the two correct updates of that N, scaled by bisection to their mean function size within 1 percent."
+  },
+  "test": "Seeds 773000-774023, shifted and unshifted, under the published actor, the 16 arms and a second published run, with the published trajectory required to equal the earlier runs' on every start. 16 shards of 64 seeds, at most 8 at once.",
+  "analysis": "For each N and panel: fixes and losses per arm; D_noise and D_shuffle as before but with two correct and two shuffled arms; net change of correct arms; net minus noise and net minus shuffle; flipfloor report of the correct arms against the noise arms. Bootstrap over starts, 10000 draws, seed 20261210.",
+  "readings_fixed_in_advance": {
+    "teaches_beyond_floor": "Lower ends of D_noise and D_shuffle on shifted starts both above 0.",
+    "net_gain_shifted": "Lower end of net on shifted starts above 0.",
+    "net_cost_unshifted": "Upper end of net on unshifted starts below 0.",
+    "teaches_without_cost": "All three of: teaches_beyond_floor, net_gain_shifted, not net_cost_unshifted.",
+    "label": "many_demonstrations_teach if teaches_without_cost holds for N = 16 or 64; else teaches_with_cost if teaches_beyond_floor holds for either; else no_teaching_found; insufficient_events if the published actor fails fewer than 50 shifted starts."
+  },
+  "next_if_many_demonstrations_teach": "On those arms, use the flipfloor location ratio and the shuffled arms to ask whether the starts an update breaks or fixes depend on its content.",
+  "stop": "One run. No change to sets, steps, seeds or readings after any outcome is seen."
+}
