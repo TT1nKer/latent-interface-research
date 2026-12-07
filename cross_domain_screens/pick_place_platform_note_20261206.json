@@ -1,0 +1,7 @@
+{
+  "written": "2026-12-06, before the first simulated PandaPickAndPlace step",
+  "registration_commit": "c9a8cc9",
+  "platform": "School Slurm cluster (Frontenac), CPU partition, one core per task. Every stage of pick_place_susceptibility_20261206.json runs there: diagnose, collect, calibrate, fit, evaluate. No stage runs locally.",
+  "environment": "The Apptainer CPython 3.10 image and interpreter used for the PandaPush study, with modules unpacked from pick_place_assets_20261206.json. Only the actor archive differs from the PandaPush asset list.",
+  "publication": "The registration is committed locally and has not been pushed at the time of the first run, so its public timestamp will postdate the Slurm job records. The local commit hash and the source digests inside every receipt bind the runs to the registered files."
+}
