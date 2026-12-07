@@ -1,0 +1,667 @@
+{
+  "sizes": {
+    "24": {
+      "shifted": {
+        "published_failures": 245,
+        "published_successes": 779,
+        "fixes": {
+          "correct": [
+            111,
+            86,
+            95,
+            101
+          ],
+          "shuffle": [
+            99,
+            92,
+            92,
+            103
+          ],
+          "noise": [
+            100,
+            109,
+            102,
+            101
+          ]
+        },
+        "losses": {
+          "correct": [
+            82,
+            94,
+            90,
+            99
+          ],
+          "shuffle": [
+            94,
+            99,
+            90,
+            86
+          ],
+          "noise": [
+            91,
+            102,
+            97,
+            86
+          ]
+        },
+        "D_noise": -4.75,
+        "D_noise_95": [
+          -13.75,
+          4.256249999999909
+        ],
+        "D_shuffle": 1.75,
+        "D_shuffle_95": [
+          -6.5,
+          9.75
+        ],
+        "net": 7.0,
+        "net_95": [
+          -13.75,
+          28.25
+        ],
+        "correct_arms_above_best_noise_arm": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "flipfloor": {
+          "correct": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 0.9538834951456311,
+            "fix_ratio_95": [
+              0.8714560444374354,
+              1.0451811483221018
+            ],
+            "excess_losses": -2.75,
+            "excess_losses_95": [
+              -13.25,
+              7.75
+            ],
+            "location_ratio": 0.999662193406273,
+            "location_ratio_95": [
+              0.9010839958981868,
+              1.1067251921399508
+            ],
+            "cautions": []
+          },
+          "shuffle": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 0.9368932038834952,
+            "fix_ratio_95": [
+              0.8542186167945439,
+              1.0277148588971996
+            ],
+            "excess_losses": -1.75,
+            "excess_losses_95": [
+              -11.75,
+              8.25
+            ],
+            "location_ratio": 1.093395445513375,
+            "location_ratio_95": [
+              0.9910199822603094,
+              1.2025065808949784
+            ],
+            "cautions": []
+          }
+        }
+      },
+      "training_range": {
+        "published_failures": 26,
+        "published_successes": 998,
+        "fixes": {
+          "correct": [
+            19,
+            13,
+            15,
+            17
+          ],
+          "shuffle": [
+            20,
+            18,
+            19,
+            15
+          ],
+          "noise": [
+            23,
+            17,
+            18,
+            14
+          ]
+        },
+        "losses": {
+          "correct": [
+            25,
+            21,
+            23,
+            28
+          ],
+          "shuffle": [
+            26,
+            19,
+            16,
+            24
+          ],
+          "noise": [
+            15,
+            17,
+            23,
+            22
+          ]
+        },
+        "D_noise": -2.0,
+        "D_noise_95": [
+          -5.25,
+          0.75
+        ],
+        "D_shuffle": -2.0,
+        "D_shuffle_95": [
+          -5.5,
+          1.25
+        ],
+        "net": -8.25,
+        "net_95": [
+          -17.256249999999994,
+          1.0
+        ],
+        "correct_arms_above_best_noise_arm": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "flipfloor": {
+          "correct": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 0.8888888888888888,
+            "fix_ratio_95": [
+              0.7272727272727273,
+              1.0526315789473684
+            ],
+            "excess_losses": 5.0,
+            "excess_losses_95": [
+              -0.75,
+              10.75
+            ],
+            "location_ratio": 1.2694110013697641,
+            "location_ratio_95": [
+              0.8608727554970163,
+              1.9431205135692575
+            ],
+            "cautions": []
+          },
+          "shuffle": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 1.0,
+            "fix_ratio_95": [
+              0.890625,
+              1.1333333333333333
+            ],
+            "excess_losses": 2.0,
+            "excess_losses_95": [
+              -3.5,
+              7.25
+            ],
+            "location_ratio": 1.4227537168713638,
+            "location_ratio_95": [
+              0.9486403236457052,
+              2.119417837300499
+            ],
+            "cautions": []
+          }
+        }
+      },
+      "readings": {
+        "teaches_beyond_floor": false,
+        "fixes_without_content": false,
+        "net_gain_shifted": false,
+        "net_cost_unshifted": false
+      }
+    },
+    "96": {
+      "shifted": {
+        "published_failures": 245,
+        "published_successes": 779,
+        "fixes": {
+          "correct": [
+            108,
+            109,
+            105,
+            108
+          ],
+          "shuffle": [
+            121,
+            105,
+            114,
+            112
+          ],
+          "noise": [
+            107,
+            105,
+            100,
+            101
+          ]
+        },
+        "losses": {
+          "correct": [
+            115,
+            107,
+            95,
+            107
+          ],
+          "shuffle": [
+            159,
+            113,
+            101,
+            96
+          ],
+          "noise": [
+            119,
+            123,
+            136,
+            99
+          ]
+        },
+        "D_noise": 4.25,
+        "D_noise_95": [
+          -5.0,
+          13.5
+        ],
+        "D_shuffle": -5.5,
+        "D_shuffle_95": [
+          -14.75,
+          3.75
+        ],
+        "net": 1.5,
+        "net_95": [
+          -20.5,
+          24.5
+        ],
+        "correct_arms_above_best_noise_arm": [
+          true,
+          true,
+          false,
+          true
+        ],
+        "flipfloor": {
+          "correct": {
+            "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+            "fix_ratio": 1.0411622276029056,
+            "fix_ratio_95": [
+              0.9544116868914915,
+              1.1379332794540231
+            ],
+            "excess_losses": -13.25,
+            "excess_losses_95": [
+              -25.25,
+              -1.5
+            ],
+            "location_ratio": 0.9760977961100686,
+            "location_ratio_95": [
+              0.8864839674660763,
+              1.069556478979066
+            ],
+            "cautions": []
+          },
+          "shuffle": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 1.0944309927360776,
+            "fix_ratio_95": [
+              1.0068477654496995,
+              1.1930867713561222
+            ],
+            "excess_losses": -2.0,
+            "excess_losses_95": [
+              -15.0,
+              10.506249999999909
+            ],
+            "location_ratio": 0.9052887613221143,
+            "location_ratio_95": [
+              0.8169473379210519,
+              0.9959878787204238
+            ],
+            "cautions": []
+          }
+        }
+      },
+      "training_range": {
+        "published_failures": 26,
+        "published_successes": 998,
+        "fixes": {
+          "correct": [
+            18,
+            19,
+            20,
+            18
+          ],
+          "shuffle": [
+            22,
+            15,
+            19,
+            17
+          ],
+          "noise": [
+            22,
+            17,
+            23,
+            20
+          ]
+        },
+        "losses": {
+          "correct": [
+            39,
+            38,
+            15,
+            25
+          ],
+          "shuffle": [
+            83,
+            29,
+            29,
+            25
+          ],
+          "noise": [
+            40,
+            34,
+            42,
+            24
+          ]
+        },
+        "D_noise": -1.75,
+        "D_noise_95": [
+          -5.0,
+          1.25
+        ],
+        "D_shuffle": 0.5,
+        "D_shuffle_95": [
+          -2.5,
+          3.75
+        ],
+        "net": -10.5,
+        "net_95": [
+          -20.25,
+          -0.75
+        ],
+        "correct_arms_above_best_noise_arm": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "flipfloor": {
+          "correct": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 0.9146341463414634,
+            "fix_ratio_95": [
+              0.7752808988764045,
+              1.0641129032258063
+            ],
+            "excess_losses": -5.75,
+            "excess_losses_95": [
+              -13.0,
+              1.5
+            ],
+            "location_ratio": 1.2396581196581198,
+            "location_ratio_95": [
+              0.7889598039669697,
+              2.0033641969787306
+            ],
+            "cautions": []
+          },
+          "shuffle": {
+            "verdict": "indistinguishable from the floor: these flips do not need the update's content to explain them",
+            "fix_ratio": 0.8902439024390244,
+            "fix_ratio_95": [
+              0.7714199655765921,
+              1.0158761904761904
+            ],
+            "excess_losses": 6.5,
+            "excess_losses_95": [
+              -1.75,
+              14.75
+            ],
+            "location_ratio": 1.0921686746987953,
+            "location_ratio_95": [
+              0.7000689835650467,
+              1.7564457205424298
+            ],
+            "cautions": []
+          }
+        }
+      },
+      "readings": {
+        "teaches_beyond_floor": false,
+        "fixes_without_content": false,
+        "net_gain_shifted": false,
+        "net_cost_unshifted": true
+      }
+    },
+    "384": {
+      "shifted": {
+        "published_failures": 245,
+        "published_successes": 779,
+        "fixes": {
+          "correct": [
+            103,
+            100,
+            118,
+            110
+          ],
+          "shuffle": [
+            94,
+            65,
+            90,
+            107
+          ],
+          "noise": [
+            91,
+            91,
+            109,
+            99
+          ]
+        },
+        "losses": {
+          "correct": [
+            251,
+            312,
+            251,
+            105
+          ],
+          "shuffle": [
+            295,
+            507,
+            441,
+            220
+          ],
+          "noise": [
+            173,
+            166,
+            199,
+            135
+          ]
+        },
+        "D_noise": 10.25,
+        "D_noise_95": [
+          0.25,
+          20.75
+        ],
+        "D_shuffle": 18.75,
+        "D_shuffle_95": [
+          9.0,
+          28.75
+        ],
+        "net": -122.0,
+        "net_95": [
+          -147.75,
+          -95.75
+        ],
+        "correct_arms_above_best_noise_arm": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "flipfloor": {
+          "correct": {
+            "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+            "fix_ratio": 1.1051282051282052,
+            "fix_ratio_95": [
+              1.0025375915815316,
+              1.2246913580246914
+            ],
+            "excess_losses": 61.5,
+            "excess_losses_95": [
+              44.75,
+              78.0
+            ],
+            "location_ratio": 0.7177275321035821,
+            "location_ratio_95": [
+              0.6555736444168324,
+              0.7840759970336153
+            ],
+            "cautions": [
+              "update arms fall on different sides of the floor's range"
+            ]
+          },
+          "shuffle": {
+            "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+            "fix_ratio": 0.9128205128205128,
+            "fix_ratio_95": [
+              0.8152683094810076,
+              1.025147305499879
+            ],
+            "excess_losses": 197.5,
+            "excess_losses_95": [
+              176.5,
+              218.5
+            ],
+            "location_ratio": 0.6112915279829593,
+            "location_ratio_95": [
+              0.5554061933848672,
+              0.6721820148604633
+            ],
+            "cautions": []
+          }
+        }
+      },
+      "training_range": {
+        "published_failures": 26,
+        "published_successes": 998,
+        "fixes": {
+          "correct": [
+            17,
+            16,
+            16,
+            21
+          ],
+          "shuffle": [
+            13,
+            11,
+            16,
+            21
+          ],
+          "noise": [
+            23,
+            22,
+            17,
+            21
+          ]
+        },
+        "losses": {
+          "correct": [
+            168,
+            297,
+            205,
+            34
+          ],
+          "shuffle": [
+            216,
+            544,
+            498,
+            171
+          ],
+          "noise": [
+            63,
+            63,
+            123,
+            40
+          ]
+        },
+        "D_noise": -3.25,
+        "D_noise_95": [
+          -6.5,
+          -0.25
+        ],
+        "D_shuffle": 2.25,
+        "D_shuffle_95": [
+          -0.5,
+          5.25
+        ],
+        "net": -158.5,
+        "net_95": [
+          -173.75,
+          -143.5
+        ],
+        "correct_arms_above_best_noise_arm": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "flipfloor": {
+          "correct": {
+            "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+            "fix_ratio": 0.8433734939759037,
+            "fix_ratio_95": [
+              0.7123287671232876,
+              0.9841331845238094
+            ],
+            "excess_losses": 103.75,
+            "excess_losses_95": [
+              89.0,
+              118.75
+            ],
+            "location_ratio": 0.5924500591320444,
+            "location_ratio_95": [
+              0.4590744311918574,
+              0.8053430696448539
+            ],
+            "cautions": [
+              "floor arms lose between 40 and 123 starts: the intervals resample starts with the arms held fixed, so they understate what another floor draw would give",
+              "update arms fall on different sides of the floor's range"
+            ]
+          },
+          "shuffle": {
+            "verdict": "larger than the floor, on the same fragile starts: the excess may reflect size, not content",
+            "fix_ratio": 0.7349397590361446,
+            "fix_ratio_95": [
+              0.5972222222222222,
+              0.8846153846153846
+            ],
+            "excess_losses": 285.0,
+            "excess_losses_95": [
+              265.5,
+              305.25
+            ],
+            "location_ratio": 0.5426349470724393,
+            "location_ratio_95": [
+              0.42080720889863726,
+              0.7408651735087729
+            ],
+            "cautions": [
+              "floor arms lose between 40 and 123 starts: the intervals resample starts with the arms held fixed, so they understate what another floor draw would give"
+            ]
+          }
+        }
+      },
+      "readings": {
+        "teaches_beyond_floor": true,
+        "fixes_without_content": false,
+        "net_gain_shifted": false,
+        "net_cost_unshifted": true
+      }
+    }
+  },
+  "label": "positive_control_established",
+  "starts": 1024
+}
