@@ -1,0 +1,30 @@
+{
+  "pick_place_3072_a.zip": {
+    "sha256": "bcec5984c1f33a306a863e0c96d221e3332a7490c2d140fd4adc05b400622216",
+    "bytes": 32962775
+  },
+  "pick_place_3072_b.zip": {
+    "sha256": "5c8fd3228d0513d2891d6a1cdc745c83ac13636e6c9e1586a9be3102aeb8efae",
+    "bytes": 32606341
+  },
+  "pick_place_3072_c.zip": {
+    "sha256": "4287522114f1fe0fb18b71f20f8cb26f7c03538f48886e29cc323140f5de3e27",
+    "bytes": 32548088
+  },
+  "pick_place_3072_d.zip": {
+    "sha256": "993ba65c09574622fd5896e62c8531d0fa638f27cad83e6b87439f1bd6266e36",
+    "bytes": 32564151
+  },
+  "pick_place_3072_e.zip": {
+    "sha256": "92a735c9698cda8e97eef8e1b7c3ce3fa64b1f88d07909f5bb47f2dc6291a6f3",
+    "bytes": 32423653
+  },
+  "pick_place_3072_f.zip": {
+    "sha256": "c835f6e399570e53dc1649e34a604e8956cd42ea5904ae95c3138a894df56832",
+    "bytes": 32493879
+  },
+  "outcomes_3072.csv": {
+    "sha256": "2bf71d4107ea2c0050dcd07fb21c1e0261fb20fb0e3a1cbf09cd110d6361de44",
+    "bytes": 848910
+  }
+}
