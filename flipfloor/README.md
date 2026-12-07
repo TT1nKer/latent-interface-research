@@ -60,6 +60,10 @@ The verdict attributes flips to the update only when it loses more starts than t
 
 The same comparison was run with updates 4 and 16 times longer and with a shuffled demonstration planted as an effect to find. It found the planted effect in one of four comparisons and only by count. Noise directions of identical function size lost between 170 and 430 pick-and-place starts, and two correct demonstrations lost 93 and 523, so a difference between an update and the mean of a few floor arms can be smaller than the spread among the floor arms themselves. The report now prints each update arm's place against the floor's range and a caution when that spread is large. On that data agreement with the baseline beyond chance is 0.00–0.11 for every arm. [Results](../cross_domain_screens/churn_control/README.md#does-the-demonstration-show-at-larger-updates)
 
+## When the update does carry content
+
+Anchored behaviour cloning on 16 and 64 demonstrations outside the actor's training range is the one update family in this repository that taught something. Against four matched-noise arms it read as *below the floor*: fewer losses (excess −75.0 to −39.2 at 64 demonstrations) and more fixes (ratio 1.32, 1.18 to 1.47), on the same fragile starts (location ratio 1.09). The content showed in how many starts flipped, not in which. [Results](../cross_domain_screens/shifted_teaching/README.md#many-demonstrations)
+
 ## Limits
 
 The floor depends on how it is built. Gaussian noise matched in function size is one choice and others, such as an update on mismatched labels or a small change to the scene, can be passed as floor arms in the same way. The comparison is about per-start flips. It does not replace a test of the net success rate, and it has only been exercised here on deterministic simulation with small behaviour-cloning updates.
