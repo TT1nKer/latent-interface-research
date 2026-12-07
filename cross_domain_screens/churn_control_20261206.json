@@ -1,0 +1,39 @@
+{
+  "written": "2026-12-06, after the pick-and-place panel was scored and before any control arm was built or rolled out.",
+  "seen_before_registration": "Every outcome of the six one-demonstration updates on both sealed panels (PandaPush 757000..758023, PandaPickAndPlace 763000..766071), including the unregistered observations that losses concentrate on particular starts (pick-and-place: 83 starts fail under two or more of six updates against about 20 under independence) and that each update rescues 54 to 68 of the 78 starts the original pick-and-place actor fails. No actor other than the published one and those six updates has been evaluated on either task. No random perturbation of either actor has been constructed.",
+  "question": "When a one-demonstration update makes a previously solved start fail, is that tied to the demonstration, or do perturbations of the same size that contain no demonstration break the same starts equally often?",
+  "tasks": "PandaPush-v1 and PandaPickAndPlace-v1, each with its published SB3 Zoo TQC actor and the six one-demonstration actors already evaluated (weights reused from the earlier fit receipts and checked against their recorded digests). Same pinned packages, same cluster, same 50-step episodes and success rule.",
+  "reference_states": "Observations visited by the unchanged actor on 256 reference starts that are not in any sealed panel: 759000..759255 for PandaPush (never used before) and the calibration starts 762000..762255 for PandaPickAndPlace. All 51 observations of each episode.",
+  "function_size": "For an actor theta, f(theta) is the root mean square difference between its deterministic normalised action and the published actor's, over all reference states and action dimensions. m is the mean of f over the six demonstration updates of that task.",
+  "control_arms": {
+    "noise_fn_1..4": "theta0 + c * xi_j. xi_j is drawn with torch.Generator seed 4040+j as independent standard normal entries per parameter tensor, then each tensor is rescaled so its Euclidean norm equals the mean norm of that tensor's change across the six demonstration updates. c is found by bisection so that f equals m within 1 percent. These four arms are the registered control.",
+    "noise_small_1..2": "The directions of noise_fn_1 and noise_fn_2 with c chosen so that f equals m / 4.",
+    "noise_w_1..2": "The same two directions with c = 1, so every tensor's change has the same norm as an average demonstration update and the function size is whatever results.",
+    "shuffle_1..2": "The registered behaviour-cloning update (fresh Adam, learning rate 0.0001, 24 steps, 40 transitions, sampling seed 202) on the demonstrations of target_1 and target_2 with the action sequence permuted across time steps by numpy RandomState(303+i). States, marginal actions and optimiser are unchanged. The pairing of state and action is destroyed."
+  },
+  "test": "Every start of each sealed panel, rebuilt separately for the published actor, the ten control arms and a second published run. All twelve must share the initial physical state hash, the two published runs must match bit for bit, and the published trajectory hash must equal the one stored for that start in the earlier panel, which ties the new arms to the old demonstration arms. 12288 PandaPush and 36864 PandaPickAndPlace episodes, plus 256 reference episodes per task.",
+  "definitions": {
+    "eligible": "A sealed start the published actor solves. n is their number.",
+    "loss": "An eligible start that fails at step 50 under a given arm.",
+    "rescue": "A start the published actor fails that a given arm solves.",
+    "lift": "For a set P of arm pairs, lift(P) = sum over pairs of the number of starts lost under both arms, divided by sum over pairs of c_a * c_b / n, where c_a is the number of losses under arm a. It is 1 when losses under different arms fall on unrelated starts.",
+    "R": "lift(noise_fn x demonstration, 24 pairs) / lift(demonstration x demonstration, 15 pairs)."
+  },
+  "estimands": {
+    "magnitude": "rho = mean loss rate of the four noise_fn arms / mean loss rate of the six demonstration updates. The same ratio for rescue rates.",
+    "location": "R, with lift(noise_fn x noise_fn) alongside.",
+    "screen": "Secondary. Flag eligible starts that fail under noise_fn_1 or noise_fn_2, a screen with the pilot's simulation cost and no demonstration. With K such flags, count starts that fail under at least one of the four target demonstration updates among the flags, among the top K of the settling ranking (latest settling step, then larger final distance, then smaller seed) and report the pilot screen's precision at its own K. Difference from settling per 1000 eligible starts.",
+    "uncertainty": "10000 bootstrap draws over starts with numpy RandomState(20261207), duplicates kept, every count recomputed per draw, 95 percent percentile intervals."
+  },
+  "decision": {
+    "order": "Per task, apply in order and report one label.",
+    "insufficient_events": "Any demonstration update has fewer than 10 losses.",
+    "noise_inert": "rho is below 0.25. Perturbations of matched function size without a demonstration do not reproduce the losses.",
+    "generic_fragility": "Not the above, and the lower end of the interval for R is at least 0.5. Matched noise breaks the starts that demonstrations break at least half as selectively as another demonstration does.",
+    "demonstration_specific": "Not the above, and the upper end of the interval for R is below 0.5.",
+    "indeterminate": "Otherwise."
+  },
+  "also_reported": "Function size, parameter-norm ratio and c for every arm. Loss and rescue counts for every arm. Lifts and Jaccard overlaps for every arm family against the demonstration updates. Number of the ten control arms and six demonstration arms under which each start fails. Descriptive only: noise_small, noise_w and shuffle have no decision rule.",
+  "scope": "Two simulated tasks, one pretrained actor each, one scripted teacher family, one update size, Gaussian parameter noise with layer norms matched to the updates. Other matched perturbations could behave differently.",
+  "stop": "One run per task. No change to arms, scales, seeds or thresholds after any control outcome is seen."
+}
