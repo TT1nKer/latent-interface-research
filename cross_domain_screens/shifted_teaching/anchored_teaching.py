@@ -54,7 +54,8 @@ def fit_anchored(make_actor, source, demos, anchor_x, anchor_y, steps, width=40,
         idx = torch.as_tensor(pick.randint(len(anchor_y), size=width))
         optimizer.zero_grad(set_to_none=True)
         demo_loss = torch.nn.functional.mse_loss(actor(x, deterministic=True), y)
-        anchor_loss = torch.nn.functional.mse_loss(actor(anchor_x[idx], deterministic=True), anchor_y[idx])
+        states = {k: v[idx] for k, v in anchor_x.items()}  # torch_obs gives a dict of tensors
+        anchor_loss = torch.nn.functional.mse_loss(actor(states, deterministic=True), anchor_y[idx])
         (demo_loss + anchor_loss).backward()
         optimizer.step()
         losses.append((float(demo_loss.detach()), float(anchor_loss.detach())))
