@@ -9,6 +9,8 @@ model, code, and data licences.
 
 ## Paired robot policy updates in simulation
 
+[Technical report: per-start flips after small robot policy updates](reports/paired-flips-2026-12.md)
+
 Teaching a published manipulation policy with one correct demonstration makes some previously solved starts fail and some failed starts succeed. On pick-and-place those flips do not depend on the demonstration, and PandaPush shows the same pattern with too few events for its registered label. On 3,072 pick-and-place starts a one-demonstration update lost 55–72 solved starts and solved 54–68 of the 78 the original failed. Gaussian weight noise of matched function size lost 77–100 and solved 58–65, largely on the same starts. Moving the cube one micrometre with the policy untouched lost 38 and solved 40. [No-demonstration control and sensitivity floor](cross_domain_screens/churn_control/README.md)
 
 Making the update 4 and 16 times longer did not bring the demonstration's content into view. A correct demonstration cloned for 384 steps cut pick-and-place success from 2,994 of 3,072 starts to 1,131 and 2,804 for the two demonstrations tried, a demonstration with shuffled actions and noise of matched size did comparable damage, and the original failures were solved no more often. A registered attempt to detect the shuffled demonstration by which starts fail succeeded in one of four comparisons, by count only. [Larger updates](cross_domain_screens/churn_control/README.md#does-the-demonstration-show-at-larger-updates)
