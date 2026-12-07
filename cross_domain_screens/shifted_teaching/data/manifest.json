@@ -6,5 +6,13 @@
   "arms.csv": {
     "sha256": "41a3f30de291ad85c7059fe2b76030fd375144031af18ade62b92f862443f879",
     "bytes": 160508
+  },
+  "anchored_teaching.zip": {
+    "sha256": "c2e2494bbd06c11edc1bf7607ff2c327b721fd903ca16f488a9a71f037f13ffe",
+    "bytes": 4165191
+  },
+  "anchored_arms.csv": {
+    "sha256": "24542cd7123cd8afb2879ccf55e42e9ea680efb7d580e1f0951f6a5710247a69",
+    "bytes": 127428
   }
 }
