@@ -1,0 +1,330 @@
+{
+  "sets": {
+    "16": {
+      "shifted": {
+        "published_failures": 245,
+        "fixes": {
+          "correct": [
+            113,
+            117
+          ],
+          "shuffle": [
+            80,
+            73
+          ],
+          "noise": [
+            84,
+            107,
+            99,
+            102
+          ]
+        },
+        "losses": {
+          "correct": [
+            127,
+            128
+          ],
+          "shuffle": [
+            247,
+            296
+          ],
+          "noise": [
+            153,
+            147,
+            201,
+            139
+          ]
+        },
+        "D_noise": 17.0,
+        "D_noise_95": [
+          5.5,
+          28.5
+        ],
+        "D_shuffle": 38.5,
+        "D_shuffle_95": [
+          24.5,
+          52.5
+        ],
+        "net": -12.5,
+        "net_95": [
+          -38.5,
+          15.0
+        ],
+        "net_minus_noise": 49.5,
+        "net_minus_noise_95": [
+          30.25,
+          69.0
+        ],
+        "net_minus_shuffle": 182.5,
+        "net_minus_shuffle_95": [
+          158.0,
+          208.0
+        ],
+        "flipfloor_correct": {
+          "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+          "excess_losses_95": [
+            -48.5,
+            -16.75
+          ],
+          "location_ratio": 1.1582746552010634,
+          "location_ratio_95": [
+            1.0596384687239602,
+            1.2623724852966556
+          ],
+          "fix_ratio": 1.1734693877551021,
+          "fix_ratio_95": [
+            1.0550420398064415,
+            1.3005481243085586
+          ]
+        }
+      },
+      "training_range": {
+        "published_failures": 26,
+        "fixes": {
+          "correct": [
+            24,
+            22
+          ],
+          "shuffle": [
+            21,
+            17
+          ],
+          "noise": [
+            21,
+            24,
+            18,
+            18
+          ]
+        },
+        "losses": {
+          "correct": [
+            38,
+            30
+          ],
+          "shuffle": [
+            125,
+            191
+          ],
+          "noise": [
+            49,
+            47,
+            115,
+            41
+          ]
+        },
+        "D_noise": 2.75,
+        "D_noise_95": [
+          -0.25,
+          6.0
+        ],
+        "D_shuffle": 4.0,
+        "D_shuffle_95": [
+          1.0,
+          7.5
+        ],
+        "net": -11.0,
+        "net_95": [
+          -23.5,
+          1.5
+        ],
+        "net_minus_noise": 31.75,
+        "net_minus_noise_95": [
+          20.75,
+          42.5
+        ],
+        "net_minus_shuffle": 128.0,
+        "net_minus_shuffle_95": [
+          110.0,
+          146.0
+        ],
+        "flipfloor_correct": {
+          "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+          "excess_losses_95": [
+            -39.5,
+            -18.5
+          ],
+          "location_ratio": 1.3201680672268907,
+          "location_ratio_95": [
+            0.8214758369279708,
+            1.9939997688488045
+          ],
+          "fix_ratio": 1.1358024691358024,
+          "fix_ratio_95": [
+            0.9890048154093098,
+            1.3095238095238095
+          ]
+        }
+      },
+      "readings": {
+        "teaches_beyond_floor": true,
+        "net_gain_shifted": false,
+        "net_cost_unshifted": false,
+        "teaches_without_cost": false
+      }
+    },
+    "64": {
+      "shifted": {
+        "published_failures": 245,
+        "fixes": {
+          "correct": [
+            125,
+            111
+          ],
+          "shuffle": [
+            50,
+            32
+          ],
+          "noise": [
+            69,
+            101,
+            98,
+            89
+          ]
+        },
+        "losses": {
+          "correct": [
+            127,
+            146
+          ],
+          "shuffle": [
+            414,
+            512
+          ],
+          "noise": [
+            197,
+            162,
+            247,
+            169
+          ]
+        },
+        "D_noise": 28.75,
+        "D_noise_95": [
+          16.5,
+          41.0
+        ],
+        "D_shuffle": 77.0,
+        "D_shuffle_95": [
+          62.0,
+          92.0
+        ],
+        "net": -18.5,
+        "net_95": [
+          -46.5,
+          9.5
+        ],
+        "net_minus_noise": 86.0,
+        "net_minus_noise_95": [
+          64.75,
+          107.5
+        ],
+        "net_minus_shuffle": 403.5,
+        "net_minus_shuffle_95": [
+          377.0,
+          430.0
+        ],
+        "flipfloor_correct": {
+          "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+          "excess_losses_95": [
+            -75.0,
+            -39.25
+          ],
+          "location_ratio": 1.088751890907155,
+          "location_ratio_95": [
+            0.9969557397641098,
+            1.1817441771919024
+          ],
+          "fix_ratio": 1.3221288515406162,
+          "fix_ratio_95": [
+            1.1822910252463055,
+            1.4746879640760908
+          ]
+        }
+      },
+      "training_range": {
+        "published_failures": 26,
+        "fixes": {
+          "correct": [
+            25,
+            23
+          ],
+          "shuffle": [
+            12,
+            10
+          ],
+          "noise": [
+            23,
+            21,
+            16,
+            21
+          ]
+        },
+        "losses": {
+          "correct": [
+            37,
+            51
+          ],
+          "shuffle": [
+            305,
+            430
+          ],
+          "noise": [
+            73,
+            63,
+            153,
+            50
+          ]
+        },
+        "D_noise": 3.75,
+        "D_noise_95": [
+          1.0,
+          6.75
+        ],
+        "D_shuffle": 13.0,
+        "D_shuffle_95": [
+          7.0,
+          19.5
+        ],
+        "net": -20.0,
+        "net_95": [
+          -34.0,
+          -6.0
+        ],
+        "net_minus_noise": 44.5,
+        "net_minus_noise_95": [
+          31.5,
+          56.75
+        ],
+        "net_minus_shuffle": 336.5,
+        "net_minus_shuffle_95": [
+          313.5,
+          360.5
+        ],
+        "flipfloor_correct": {
+          "verdict": "below the floor: the update loses fewer starts than content-free perturbations do",
+          "excess_losses_95": [
+            -52.756249999999994,
+            -28.0
+          ],
+          "location_ratio": 1.359487986525714,
+          "location_ratio_95": [
+            0.993417249424765,
+            1.8777022249108681
+          ],
+          "fix_ratio": 1.1851851851851851,
+          "fix_ratio_95": [
+            1.0476190476190477,
+            1.3333333333333333
+          ]
+        }
+      },
+      "readings": {
+        "teaches_beyond_floor": true,
+        "net_gain_shifted": false,
+        "net_cost_unshifted": true,
+        "teaches_without_cost": false
+      }
+    }
+  },
+  "label": "teaches_with_cost",
+  "starts": 1024
+}

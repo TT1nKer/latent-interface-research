@@ -1,8 +1,10 @@
-# Can one demonstration teach the published actor where it fails?
+# Can demonstrations teach the published actor where it fails?
 
 Barely, and not usefully. The run was registered to check that the one-demonstration update used in the earlier studies can teach anything at all. Starts were moved sideways outside the range the published pick-and-place actor was trained on, where it fails a quarter of them and a scripted teacher succeeds. The registered label is **positive_control_established**, from 384-step updates only. Those updates solved on average 10.25 more of the actor's failures than matched noise (95% interval 0.25 to 20.75) and 18.75 more than shuffled demonstrations (9.0 to 28.75). They also made previously solved starts fail. Net, they lost 122 shifted starts (−147.75 to −95.75) and 158.5 of the starts inside the training range (−173.75 to −143.5), out of 1,024 each. No size gave a net gain on the shifted starts. [Registered design](../shifted_teaching_20261207.json) · [Analysis](analysis.json)
 
 A second registered run held the actor to its own actions on other states while cloning. That stopped the damage and the teaching with it. The label is **no_teaching_found**. [Anchored update](#an-update-that-keeps-the-rest-of-the-actor)
+
+A third run cloned 16 and 64 demonstrations with the anchor. Those updates solved 17 and 28.75 more failures than matched noise and broke fewer successes, but did not beat the unchanged actor, and their flips fell on the same starts as the noise's. The label is **teaches_with_cost**. [Many demonstrations](#many-demonstrations)
 
 ## Setup
 
@@ -57,17 +59,32 @@ The pooled update solved 103 and 116 shifted failures and lost 115 and 106 shift
 
 **The demonstration's content shows in what breaks.** Shuffled anchored updates lose more shifted and in-range starts than correct ones at both sizes, and the pooled shuffled update loses net 37 and 49 shifted starts against −12 and +10 for the pooled correct one. The shuffled updates are also larger in function size (0.12 to 0.17 on shifted states, against 0.07 to 0.10 for correct ones), so this is wrong content plus a larger change, not wrong content alone. These comparisons are descriptive.
 
+## Many demonstrations
+
+A third registered run collected 128 shifted demonstrations, from 691 seeds, on which the teacher held the goal and the published actor failed. They were split into two disjoint sets of 64, A and B, and the first 16 of each formed the smaller sets. Each set was cloned with the anchor for 3,072 steps, with all its demonstrations in one transition table. Each set size had two correct updates, two shuffled ones and four matched-noise arms. The registered label is **teaches_with_cost**. [Registered design](../many_demonstrations_20261208.json) · [Analysis](many_analysis.json) · [Update](many_demonstrations.py)
+
+| Demonstrations | Shifted failures solved, of 245: correct / shuffled / noise | Shifted successes lost: correct / shuffled / noise | Correct minus noise, solved | Correct minus shuffled, solved | Net, shifted | Net, training range |
+| ---: | --- | --- | ---: | ---: | ---: | ---: |
+| 16 | 113, 117 / 80, 73 / 84, 107, 99, 102 | 127, 128 / 247, 296 / 153, 147, 201, 139 | 17.0 (5.5 to 28.5) | 38.5 (24.5 to 52.5) | −12.5 (−38.5 to 15.0) | −11.0 (−23.5 to 1.5) |
+| 64 | 125, 111 / 50, 32 / 69, 101, 98, 89 | 127, 146 / 414, 512 / 197, 162, 247, 169 | 28.75 (16.5 to 41.0) | 77.0 (62.0 to 92.0) | −18.5 (−46.5 to 9.5) | −20.0 (−34.0 to −6.0) |
+
+**With 16 or more demonstrations the update carries content that the comparison sees.** The correct updates solve more shifted failures than noise of their size and than shuffled sets, and lose fewer successes than noise: flipfloor's excess-loss interval is −48.5 to −16.8 at 16 demonstrations and −75.0 to −39.2 at 64. Net of noise of the same size they are ahead by 49.5 (30.25 to 69.0) and 86.0 (64.75 to 107.5) shifted starts. This is the positive control the earlier runs lacked. The shuffled updates are larger in function size (0.26 to 0.33 against 0.20 to 0.24), so the comparison with them mixes content and size.
+
+**It does not beat leaving the actor alone.** Against the published actor the correct updates are net −12.5 and −18.5 on shifted starts, both intervals containing zero, and −11.0 and −20.0 inside the training range, the second interval below zero. Each correct update solves 111 to 125 shifted failures and breaks 127 to 146 shifted successes.
+
+**Content changes how many starts flip, not which ones.** The correct updates' losses fall on the starts noise breaks: flipfloor's location ratio is 1.16 (1.06 to 1.26) and 1.09 (1.00 to 1.18), never near the registered 0.5. In a count made after the results were seen, their fixes coincide with each other as often as with the noise arms' fixes (lifts 1.30 and 1.31 at 16 demonstrations, 1.52 and 1.39 at 64, noise with noise 1.30 and 1.43). Of the 39 failures that resisted every small noise arm earlier, correct updates solve 1 to 5, shuffled ones 0 to 2 and noise 0 to 4.
+
 ## What this changes
 
-The earlier studies found that the starts a one-demonstration update breaks or fixes do not depend on the demonstration. These two runs asked whether that update can carry content at all, on starts where there is something to teach. Plain behaviour cloning taught a little only at 16 times the registered length, while destroying more than it added. With an anchor to the actor's own behaviour the destruction stopped and so did the teaching: up to four scripted demonstrations, fitted almost exactly, did not help this actor on other shifted starts beyond what a random change of the same size does. The demonstration's content is visible in the fit to the demonstration and, with a wrong demonstration, in extra damage. It is not visible in which other starts succeed.
+The earlier studies found that the starts a one-demonstration update breaks or fixes do not depend on the demonstration. These three runs asked whether the comparison can see content when an update has some. With one to four demonstrations it could not, because there was little content to see: plain cloning taught only while destroying more than it added, and anchored cloning taught nothing beyond noise. With 16 and 64 demonstrations under the anchor, the updates solved more of the actor's failures and broke fewer of its successes than noise of the same size. Measured against a content-free floor the content is clear. Measured against the unchanged actor it is not, because each update still breaks about as many starts as it fixes.
 
-A positive control for the per-start question therefore still does not exist in this setting. What would provide one is an open question: more demonstrations covering the shifted region, a teacher whose motions the actor already represents, or an update that adapts the critic as well as the actor. None of these was run.
+Where the flips land did not change. Even updates that carry content break and fix the starts that random changes break and fix. On this evidence, an update's content moves the balance between losses and fixes on a population of fragile starts, and a per-start list of regressions mostly names that population.
 
-The scope is one pretrained actor, one scripted teacher, one lateral shift, four demonstrations, two update rules and one PyBullet build.
+The scope is one pretrained actor, one scripted teacher, one lateral shift, two update rules, up to 64 demonstrations and one PyBullet build.
 
 ## Data and reproduction
 
-`data/shifted_teaching.zip` and `data/anchored_teaching.zip` hold the demonstration collection, the fit receipts and every per-start record, with success, final distance and trajectory hashes for both panels and all arms. `data/arms.csv` and `data/anchored_arms.csv` give 0/1 success per start for every arm on both panels. The actors and full trajectories stay on the cluster. [Sizes and SHA-256 hashes](data/manifest.json)
+`data/shifted_teaching.zip`, `data/anchored_teaching.zip` and `data/many_demonstrations.zip` hold the demonstration collection, the fit receipts and every per-start record, with success, final distance and trajectory hashes for both panels and all arms. `data/arms.csv`, `data/anchored_arms.csv` and `data/many_arms.csv` give 0/1 success per start for every arm on both panels. The actors and full trajectories stay on the cluster. [Sizes and SHA-256 hashes](data/manifest.json)
 
 ```sh
 mkdir -p run && python -m zipfile -e data/shifted_teaching.zip run
@@ -78,7 +95,11 @@ python -m zipfile -e data/anchored_teaching.zip run
 python analyze_anchored_teaching.py run/anchored_teaching/eval --out run/anchored.json --arms-csv run/anchored_arms.csv
 cmp anchored_analysis.json run/anchored.json
 cmp data/anchored_arms.csv run/anchored_arms.csv
+python -m zipfile -e data/many_demonstrations.zip run
+python analyze_many_demonstrations.py run/many_demonstrations/eval --out run/many.json --arms-csv run/many_arms.csv
+cmp many_analysis.json run/many.json
+cmp data/many_arms.csv run/many_arms.csv
 python -m pytest -q test_analyze_shifted_teaching.py
 ```
 
-Both scorings draw 10,000 bootstrap samples per interval and were run, and reproduced from these archives, on the cluster.
+All three scorings draw 10,000 bootstrap samples per interval and were run, and reproduced from these archives, on the cluster.

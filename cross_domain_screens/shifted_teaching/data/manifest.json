@@ -14,5 +14,13 @@
   "anchored_arms.csv": {
     "sha256": "24542cd7123cd8afb2879ccf55e42e9ea680efb7d580e1f0951f6a5710247a69",
     "bytes": 127428
+  },
+  "many_demonstrations.zip": {
+    "sha256": "e43ec5b0704de3aefe67dbbd74385ef72138f7c154155242020b07493a7523b7",
+    "bytes": 3526593
+  },
+  "many_arms.csv": {
+    "sha256": "a2bc8b9d0041d32a7ff24d667dd575ac505c85bdec0fbe5b11c9d5650778b818",
+    "bytes": 77600
   }
 }
