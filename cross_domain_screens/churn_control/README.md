@@ -97,6 +97,8 @@ What it shows instead was not among the registered readings and is descriptive.
 
 **Arms of one kind differ by multiples.** Two correct demonstrations at 96 steps lose 523 and 93 starts. Four noise directions of identical function size lose 170 to 430. The intervals above resample starts and treat the arms as fixed, so they describe these two demonstrations, these two permutations and these four directions. They say little about another demonstration. The action change on reference states, which was used to match sizes, does not predict the damage.
 
+**Losses are not arranged around the demonstrated start.** An exploratory check written after these results ranked the solved starts by how far their cube and goal lie from the demonstration's. The chance that a lost start lies farther away than a kept one is 0.43–0.64 for an update's own demonstration across both tasks and all three sizes. It is 0.51–0.72 for the other demonstration's update and 0.36–0.71 for noise, neither of which can know where that demonstration was. [Check](explore_locality.py) · [Pick-and-place](locality_pick_place.json) · [Push](locality_push.json)
+
 A plausible reason for the damage, not tested here, is that the scripted teacher and the published actor solve the task with different motions. Their actions already differ by 0.25–0.46 in mean squared error on the teacher's own trajectory, so cloning one trajectory more closely moves the actor toward a different controller on 50 states and leaves it unconstrained elsewhere.
 
 ## What this changes
