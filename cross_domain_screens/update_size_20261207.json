@@ -1,0 +1,23 @@
+{
+  "written": "2026-12-07, after the control and sensitivity-floor runs were scored and before any arm below was fitted or rolled out.",
+  "seen_before_registration": "Everything in churn_control/README.md. At the registered update size (24 Adam steps) correct demonstrations, time-shuffled demonstrations and matched noise were indistinguishable on pick-and-place. No update longer than 24 steps has been fitted on either task.",
+  "question": "The comparison against matched noise found nothing specific to the demonstration at 24 steps. Can it find something when there is something to find, and does the content of a demonstration start to matter as the update grows?",
+  "arms": {
+    "sizes": "S = 96 and S = 384 Adam steps. Everything else is the registered update: fresh Adam, learning rate 0.0001, mean squared error on the deterministic actor output, 40 transitions per step drawn by uniform fractions with sampling seed 202, one demonstration. The fitting loop must reproduce the stored 24-step target_1 weights exactly before it is used at other sizes.",
+    "correct_S_1, correct_S_2": "The demonstrations of target_1 and target_2.",
+    "shuffle_S_1, shuffle_S_2": "The same two demonstrations with actions permuted across time steps by numpy RandomState(303+i), as in the earlier control. This is the planted effect: an update whose content is wrong.",
+    "noise_S_1..4": "Gaussian directions from torch seeds 4041..4044, each tensor rescaled to the mean norm of that tensor's change over correct_S_1 and correct_S_2, then scaled by bisection so the function size on the stored reference states equals the mean function size of those two updates within 1 percent."
+  },
+  "test": "Every start of both sealed panels under the published actor, the sixteen arms and a second published run, with the same pairing checks as before. 55296 pick-and-place and 18432 PandaPush episodes.",
+  "analysis": "Per task and size, flipfloor.flip_report (version in this commit) with the two correct updates as the update and the four noise arms of that size as the floor, and again with the two shuffled updates as the update. 10000 bootstrap draws over starts, seed 20261209. Also the paired difference in mean losses, shuffled minus correct, with the same bootstrap. The 24-step row is recomputed the same way from existing data with target_1, target_2, shuffle_1, shuffle_2 and noise_fn_1..4.",
+  "readings_fixed_in_advance": {
+    "detects_planted_effect": "At a given size the shuffled updates lose more starts than the floor (lower end of the excess-loss interval above 0) or lose them elsewhere (upper end of the location-ratio interval below 0.5).",
+    "content_matters": "At a given size the lower end of the interval for shuffled-minus-correct losses is above 0.",
+    "correct_exceeds_floor": "At a given size the correct updates meet the same criterion as detects_planted_effect.",
+    "no_power_shown": "If detects_planted_effect is false at both new sizes on pick-and-place, report that this comparison has not been shown able to detect a content effect here."
+  },
+  "also_reported": "Losses, rescues, net success and function size for every arm, and the full flipfloor report for every comparison.",
+  "scope": "Two demonstrations per task, two new sizes, the same actors, teacher family and simulator build.",
+  "stop": "One run per task. No change to arms, sizes, seeds or readings after any outcome is seen.",
+  "limit_stated_in_advance": "The noise is matched in function size to the correct updates of the same number of steps. A shuffled update may have a different function size, which is reported. An excess of losses alone therefore does not separate wrong content from larger size; only the location criterion, or a shuffled update no larger than the correct one, does. Which of the two criteria fired is reported for every comparison."
+}
